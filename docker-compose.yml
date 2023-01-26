@@ -10,9 +10,9 @@ services:
       - MYSQL_DATABASE=gallery
       - MYSQL_USER=myuser
     ports:
-      - "33060:3306"
+      - "33061:3306"
     volumes:
-      - db-data:/Users/timbrouckaert/Sites/gallery/var/database/mysql57
+      - ./var/mysql:/var/lib/mysql
   apache:
     build: .
     ports:

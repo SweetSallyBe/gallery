@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello IndexController!{% endblock %}
+
+{% block body %}
+    <div class="home-image-carousel w-screen">
+        {% include '_/carousel.html.twig' with{'id': 'home-carousel', 'images': images} %}
+    </div>
+    <div class="home-content max-w-screen-lg mx-auto">
+    </div>
+{% endblock %}

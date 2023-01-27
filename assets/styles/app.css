@@ -1,3 +1,21 @@
-body {
-    background-color: lightgray;
+html{
+    @apply relative bg-amber-100;
+    min-height: 100%;
+}
+
+body{
+    /*@apply h-screen;*/
+    @apply mb-32 text-gray-600;
+}
+
+header, footer{
+    @apply bg-gray-600 text-gray-100 w-full h-32;
+}
+
+footer{
+    @apply absolute bottom-0 overflow-hidden;
+}
+
+section#body{
+    @apply max-w-screen-lg mx-auto overflow-auto;
 }

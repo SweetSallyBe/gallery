@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+    <div class="max-w-screen-lg mx-auto">
+        {% block pageTitle %}<h1>{{ pageTitle }}</h1>{% endblock %}
+        {% block content %}{% endblock %}
+    </div>
+{% endblock %}

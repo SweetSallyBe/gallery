@@ -13,8 +13,9 @@ class IndexController extends AbstractController
     public function index(ArtistRepository $artistRepository): Response
     {
         return $this->render('index/index.html.twig', [
-            'controller_name' => 'IndexController',
-            'images' => $this->getImages(),
+            'artists' => $artistRepository->getAll(),
+            'title'   => 'SweetSally\'s Gallery',
+            'images'  => $this->getImages(),
         ]);
     }
 

@@ -8,10 +8,6 @@
     </div>
     <div class="home-content max-w-screen-lg mx-auto">
         <h1>Onze artiesten</h1>
-        <ul>
-            {% for artist in artists %}
-           <li>{{ artist.fullName }}</li>
-            {% endfor %}
-        </ul>
+        {% include '_/artists.html.twig' with {artists: artists} %}
     </div>
 {% endblock %}

@@ -18,7 +18,7 @@ class Artist extends AbstractEntity
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $displayName = null;
-    
+
     public function getFirstName(): ?string
     {
         return $this->firstName;
@@ -53,5 +53,10 @@ class Artist extends AbstractEntity
         $this->displayName = $displayName;
 
         return $this;
+    }
+
+    public function getFullName(): ?string
+    {
+        return (($this->displayName) ? $this->displayName . ' - ' : '') . $this->lastName . ', ' . $this->firstName;
     }
 }

@@ -1,4 +1,14 @@
 {% extends 'content.html.twig' %}
 {% block content %}
     Over {{ artist.displayName }}
+    {% if artist.works %}
+        <h2>Werken</h2>
+        {% for work in artist.works %}
+            <div class="artist-work">
+                <h3>{{ work.title }}</h3>
+                <p>{{ work.description }}</p>
+                <p>{{ work.price }}</p>
+            </div>
+        {% endfor %}
+    {% endif %}
 {% endblock %}

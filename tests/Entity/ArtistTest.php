@@ -2,6 +2,7 @@
 
 namespace App\Tests\Entity;
 
+use App\DataFixtures\ArtistFixture;
 use App\Entity\Artist;
 use Faker\Factory;
 use PHPUnit\Framework\TestCase;
@@ -14,16 +15,23 @@ class ArtistTest extends TestCase
 
     public function testCreation()
     {
-        $faker = Factory::create();
-        $artist = new Artist();
-        $firstName = $faker->firstName();
-        $lastName = $faker->lastName();
-        $artist->setStartValues(['firstName' => $firstName, 'lastName' => $lastName]);
-        $this->assertEquals($firstName, $artist->getFirstName());
-        $this->assertEquals($lastName, $artist->getLastName());
-        $this->assertEquals($lastName . ', ' . $firstName, $artist->getFullName());
-        $displayName = $faker->company();
-        $artist->setDisplayName($displayName);
-        $this->assertEquals($displayName . ' - ' . $lastName . ', ' . $firstName, $artist->getFullName());
+        $artist = ArtistFixture::factory();
+        $this->assertIsString($artist->getFirstName());
+        $this->assertIsString($artist->getLastName());
+        $this->assertIsString($artist->getDisplayName());
+        $this->assertEquals(
+            $artist->getDisplayName() . ' - ' . $artist->getLastName() . ', ' . $artist->getFirstName(),
+            $artist->getFullName()
+        );
+        $this->assertIsString($artist->getAbout());
+        $this->assertIsString($artist->getContactAddressStreet());
+        $this->assertIsNumeric($artist->getContactAddressNumber());
+        $this->assertIsNumeric($artist->getContactAddressZip());
+        $this->assertIsString($artist->getContactAddressCity());
+        $this->assertIsString($artist->getContactAddressCountry());
+        $this->assertIsString($artist->getContactPhoneHome());
+        $this->assertIsString($artist->getContactPhoneMobile());
+        $this->assertIsString($artist->getMail());
+        $this->assertIsIterable($artist->getWorks());
     }
 }

@@ -109,18 +109,6 @@ class Artist extends AbstractEntity
         return $this;
     }
 
-    public function getContact(): ?ContactDetails
-    {
-        return $this->contact;
-    }
-
-    public function setContact(?ContactDetails $contact): self
-    {
-        $this->contact = $contact;
-
-        return $this;
-    }
-
     public function getContactAddressStreet(): ?string
     {
         return $this->contactAddressStreet;
@@ -140,7 +128,7 @@ class Artist extends AbstractEntity
 
     public function setContactAddressNumber(?string $contactAddressNumber): self
     {
-        $this->$contactAddressNumber = $contactAddressNumber;
+        $this->contactAddressNumber = $contactAddressNumber;
 
         return $this;
     }

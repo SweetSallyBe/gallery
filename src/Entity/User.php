@@ -104,4 +104,15 @@ class User extends AbstractEntity implements UserInterface, PasswordAuthenticate
         // If you store any temporary, sensitive data on the user, clear it here
         // $this->plainPassword = null;
     }
+
+    static public function getDefaultRoles($getPrettyName = false): array
+    {
+        $roles = Helper::getConstants('ROLE_', self::class);
+        if (!$getPrettyName) {
+            foreach ($roles as $key => $role) {
+                $roles[$key] = 'ROLE_' . $role;
+            }
+        }
+        return $roles;
+    }
 }

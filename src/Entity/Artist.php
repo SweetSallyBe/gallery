@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
 use App\Repository\ArtistRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -10,6 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
 use SweetSallyBe\Helpers\Entity\AbstractEntity;
 
 #[ORM\Entity(repositoryClass: ArtistRepository::class)]
+#[ApiResource]
 class Artist extends AbstractEntity
 {
     #[ORM\Column(length: 255)]

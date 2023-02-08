@@ -26,6 +26,10 @@ class ArtistRepository extends AbstractRepository
      */
     public function getAll(): array
     {
-        return $this->createQueryBuilder('a')->select()->orderBy('a.lastName')->addOrderBy('a.firstName')->getQuery()->getResult();
+        return $this->createQueryBuilder('a')
+            ->select()
+            ->orderBy('a.lastName')
+            ->addOrderBy('a.firstName')
+            ->getQuery()->getResult();
     }
 }

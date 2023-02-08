@@ -23,7 +23,8 @@ class UserCrudController extends AbstractCrudController
         yield EmailField::new('email', 'E-mailadres');
         yield ChoiceField::new('roles', 'Rollen')
             ->setChoices(User::getDefaultRoles())
-            ->allowMultipleChoices();
+            ->allowMultipleChoices()
+            ->setPermission(User::ROLE_ADMIN);
         yield DateTimeField::new('createdAt', 'Aangemaakt op')->hideOnForm();
         yield DateTimeField::new('updatedAt', 'Gewijzigd op')->hideOnForm();
     }

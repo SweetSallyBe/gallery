@@ -28,6 +28,11 @@ class User extends AbstractEntity implements UserInterface, PasswordAuthenticate
     #[ORM\Column]
     private ?string $password = null;
 
+    public function __toString(): string
+    {
+        return $this->getEmail();
+    }
+
     public function getEmail(): ?string
     {
         return $this->email;

@@ -4,6 +4,7 @@ namespace App\Tests\Repository;
 
 use App\DataFixtures\ArtistFixture;
 use App\Entity\Artist;
+use App\Entity\Work;
 use App\Repository\ArtistRepository;
 use App\Tests\AbstractCustomTest;
 
@@ -20,7 +21,7 @@ class ArtistRepositoryTest extends AbstractCustomTest
 
     public static function tearDownAfterClass(): void
     {
-        self::truncateEntities([Artist::class]);
+        self::truncateEntities([Artist::class, Work::class]);
     }
 
     public function testGetAll()

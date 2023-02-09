@@ -42,6 +42,10 @@ class ArtistFixture extends Fixture
         $artist->setContactPhoneHome($faker->phoneNumber());
         $artist->setContactPhoneMobile($faker->phoneNumber());
         $artist->setMail($faker->email());
+        $numberOfWorks = rand(2, 5);
+        for ($i = 0; $i <= $numberOfWorks; $i++) {
+            $artist->addWork(WorkFixture::factory());
+        }
         unset($faker);
         return $artist;
     }

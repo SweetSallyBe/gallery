@@ -4,6 +4,7 @@ namespace App\Tests\Entity;
 
 use App\DataFixtures\ArtistFixture;
 use App\Entity\Artist;
+use App\Entity\Work;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
@@ -42,6 +43,9 @@ class ArtistTest extends KernelTestCase
         $this->assertInstanceOf(\DateTime::class, $artist->getUpdatedAt());
         $this->assertIsString($artist->getCreatedAtFormatted());
         $this->assertIsString($artist->getUpdatedAtFormatted());
+        foreach ($artist->getWorks() as $work) {
+            $this->assertInstanceOf(Work::class, $work);
+        }
     }
 
     /**

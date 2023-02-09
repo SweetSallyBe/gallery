@@ -13,6 +13,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use SweetSallyBe\Helpers\Entity\AbstractEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ArtistRepository::class)]
 #[ApiResource(
@@ -26,46 +27,65 @@ use SweetSallyBe\Helpers\Entity\AbstractEntity;
 class Artist extends AbstractEntity
 {
     #[ORM\Column(length: 255)]
-    private ?string $firstName = null;
+    #[Assert\NotBlank]
+    #[Assert\Length(min: 1, max: 255)]
+    private string $firstName;
 
     #[ORM\Column(length: 255)]
-    private ?string $lastName = null;
+    #[Assert\NotBlank]
+    #[Assert\Length(min: 1, max: 255)]
+    private string $lastName;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(min: 0, max: 255)]
     private ?string $displayName = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $about = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(min: 0, max: 255)]
     private ?string $contactAddressStreet = null;
 
     #[ORM\Column(length: 20, nullable: true)]
+    #[Assert\Length(min: 0, max: 20)]
     private ?string $contactAddressNumber = null;
 
     #[ORM\Column(length: 10, nullable: true)]
+    #[Assert\Length(min: 0, max: 10)]
     private ?string $contactAddressZip = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(min: 0, max: 255)]
     private ?string $contactAddressCity = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
+    #[Assert\Length(min: 0, max: 255)]
+    #[Assert\Country]
     private ?string $contactAddressCountry = null;
 
     #[ORM\Column(length: 30, nullable: true)]
+    #[Assert\Length(min: 0, max: 30)]
     private ?string $contactPhoneHome = null;
 
     #[ORM\Column(length: 30, nullable: true)]
+    #[Assert\Length(min: 0, max: 30)]
     private ?string $contactPhoneMobile = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\Length(min: 0, max: 255)]
+    #[Assert\Email]
     private ?string $mail = null;
 
     #[ORM\OneToMany(mappedBy: 'artist', targetEntity: Work::class, cascade: ['persist'], orphanRemoval: true)]
     private Collection $works;
 
-    public function __construct()
+    public function __construct(string $firstName, string $lastName)
     {
+        parent::__construct();
+        $this->firstName = $firstName;
+        $this->lastName = $lastName;
         $this->works = new ArrayCollection();
     }
 

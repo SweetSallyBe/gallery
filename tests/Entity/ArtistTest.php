@@ -33,5 +33,9 @@ class ArtistTest extends TestCase
         $this->assertIsString($artist->getContactPhoneMobile());
         $this->assertIsString($artist->getMail());
         $this->assertIsIterable($artist->getWorks());
+        $this->assertInstanceOf(\DateTime::class, $artist->getCreatedAt());
+        $this->assertInstanceOf(\DateTime::class, $artist->getUpdatedAt());
+        $this->assertIsString($artist->getCreatedAtFormatted());
+        $this->assertIsString($artist->getUpdatedAtFormatted());
     }
 }

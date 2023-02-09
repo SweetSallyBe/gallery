@@ -28,9 +28,7 @@ class ArtistFixture extends Fixture
     public static function factory(bool $setDisplayName = true): Artist
     {
         $faker = Factory::create();
-        $artist = new Artist();
-        $artist->setFirstName($faker->firstName());
-        $artist->setLastName($faker->lastName());
+        $artist = new Artist($faker->firstName(), $faker->lastName());
         $artist->setCreatedAt($faker->dateTime());
         $artist->setUpdatedAt($faker->dateTime());
         if ($setDisplayName) {

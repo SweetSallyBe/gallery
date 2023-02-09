@@ -2,7 +2,11 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Serializer\Filter\PropertyFilter;
 use App\Repository\ArtistRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -11,7 +15,14 @@ use Doctrine\ORM\Mapping as ORM;
 use SweetSallyBe\Helpers\Entity\AbstractEntity;
 
 #[ORM\Entity(repositoryClass: ArtistRepository::class)]
-#[ApiResource]
+#[ApiResource(
+    description: "Our world renowned artists",
+    operations: [
+        new Get(),
+        new GetCollection(),
+    ]
+)]
+#[ApiFilter(PropertyFilter::class)]
 class Artist extends AbstractEntity
 {
     #[ORM\Column(length: 255)]

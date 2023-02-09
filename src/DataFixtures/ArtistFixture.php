@@ -29,7 +29,6 @@ class ArtistFixture extends Fixture
     {
         $faker = Factory::create();
         $artist = new Artist($faker->firstName(), $faker->lastName());
-        $artist->setCreatedAt($faker->dateTime());
         $artist->setUpdatedAt($faker->dateTime());
         if ($setDisplayName) {
             $artist->setDisplayName($faker->company());

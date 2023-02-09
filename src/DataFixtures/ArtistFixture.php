@@ -39,7 +39,7 @@ class ArtistFixture extends Fixture
         $artist->setContactAddressNumber($faker->buildingNumber());
         $artist->setContactAddressZip($faker->numberBetween(1000, 9999));
         $artist->setContactAddressCity($faker->city());
-        $artist->setContactAddressCountry($faker->country());
+        $artist->setContactAddressCountry($faker->countryCode());
         $artist->setContactPhoneHome($faker->phoneNumber());
         $artist->setContactPhoneMobile($faker->phoneNumber());
         $artist->setMail($faker->email());

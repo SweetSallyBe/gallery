@@ -59,9 +59,9 @@ class Artist extends AbstractEntity
     #[Assert\Length(min: 0, max: 255)]
     private ?string $contactAddressCity = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 2)]
     #[Assert\NotBlank]
-    #[Assert\Length(min: 0, max: 255)]
+    #[Assert\Length(min: 0, max: 2)]
     #[Assert\Country]
     private ?string $contactAddressCountry = null;
 
@@ -74,8 +74,9 @@ class Artist extends AbstractEntity
     private ?string $contactPhoneMobile = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
     #[Assert\Length(min: 0, max: 255)]
-    #[Assert\Email]
+    #[Assert\Email(mode: 'strict')]
     private ?string $mail = null;
 
     #[ORM\OneToMany(mappedBy: 'artist', targetEntity: Work::class, cascade: ['persist'], orphanRemoval: true)]

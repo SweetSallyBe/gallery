@@ -31,4 +31,30 @@ class ArtistRepositoryTest extends AbstractCustomTest
             $this->assertInstanceOf(Artist::class, $result);
         }
     }
+
+    public function testSave()
+    {
+        $artist = ArtistFixture::factory();
+        self::$repository->save($artist);
+        $this->assertGreaterThan(0, $artist->getId());
+        $this->assertIsString($artist->getFirstName());
+        $this->assertIsString($artist->getLastName());
+    }
+
+    public function testFind()
+    {
+        $artist = self::$repository->find(1);
+        $this->assertInstanceOf(Artist::class, $artist);
+    }
+
+    public function testUpdate()
+    {
+        $artist = self::$repository->find(1);
+        $artist->setMail('jantje@hotmail.com');
+        $getDate = $artist->getUpdatedAt();
+        self::$repository->save($artist);
+        $getDateAfter = $artist->getUpdatedAt();
+        $this->assertGreaterThanOrEqual($getDate, $getDateAfter);
+    }
+
 }

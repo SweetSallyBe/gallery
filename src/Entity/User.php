@@ -14,6 +14,7 @@ class User extends AbstractEntity implements UserInterface, PasswordAuthenticate
 {
     public const ROLE_ADMIN = 'ROLE_ADMIN';
     public const ROLE_ARTIST = 'ROLE_ARTIST';
+    public const ROLE_FRONT = 'ROLE_FRONT';
     public const ROLE_USER = 'ROLE_USER';
 
     #[ORM\Column(length: 180, unique: true)]

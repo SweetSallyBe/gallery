@@ -23,6 +23,8 @@ class UserFixture extends Fixture
 
     public function load(ObjectManager $manager): void
     {
+        $front = self::factoryFrontUser($this->passwordHasher);
+        $this->repository->save($front);
         for ($i = 0; $i <= 10; $i++) {
             $user = self::factory($this->passwordHasher, $i % 2);
             $this->repository->save($user);
@@ -31,16 +33,29 @@ class UserFixture extends Fixture
 
     public static function factory(UserPasswordHasher $hasher, bool $addAdminRole = false): User
     {
+        return self::createUser($hasher, $addAdminRole, false);
+    }
+
+    public static function factoryFrontUser(UserPasswordHasher $hasher): User
+    {
+        return self::createUser($hasher, false, true);
+    }
+
+    private static function createUser(UserPasswordHasher $hasher, bool $addAdminRole, bool $createFrontUser): User
+    {
         $faker = Factory::create();
         $user = new User();
-        $user->setEmail($faker->email());
-        $user->setCreatedAt($faker->dateTime());
+        $user->setEmail(($createFrontUser) ? 'front@sweetsally.be' : $faker->email());
+        $user->setCreatedAt(new \DateTime());
         $user->setUpdatedAt($faker->dateTime());
         $user->addRole(User::ROLE_USER);
         if ($addAdminRole) {
             $user->addRole(User::ROLE_ADMIN);
         }
-        $password = 'SECRET_PASSWORD';
+        if ($createFrontUser) {
+            $user->addRole(User::ROLE_FRONT);
+        }
+        $password = ($createFrontUser) ? 'FRONT_PASSWORD' : 'SECRET_PASSWORD';
         $encryptedPassword = $hasher->hashPassword($user, $password);
         $user->setPassword($encryptedPassword);
 

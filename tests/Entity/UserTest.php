@@ -29,4 +29,11 @@ class UserTest extends KernelTestCase
         $this->expectException(\Exception::class);
         $user->addRole('Jibberish');
     }
+
+    public function testCreateFrontUser()
+    {
+        $user = UserFixture::factoryFrontUser(self::$passwordhasher);
+        $this->assertEquals('front@sweetsally.be', $user->getEmail());
+        $this->assertContains(User::ROLE_FRONT, $user->getRoles());
+    }
 }

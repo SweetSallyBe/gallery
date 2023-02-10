@@ -19,10 +19,10 @@ class WorkFixture extends Fixture
 
     public function load(ObjectManager $manager): void
     {
-        for ($i = 0; $i <= 10; $i++) {
-            $artist = self::factory();
-            $this->repository->save($artist);
-        }
+        //for ($i = 0; $i <= 10; $i++) {
+        //    $artist = self::factory();
+        //    $this->repository->save($artist);
+        //}
     }
 
     public static function factory(): Work

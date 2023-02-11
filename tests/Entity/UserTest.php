@@ -3,6 +3,7 @@
 namespace App\Tests\Entity;
 
 use App\DataFixtures\UserFixture;
+use App\Entity\ApiToken;
 use App\Entity\User;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasher;
@@ -26,6 +27,11 @@ class UserTest extends KernelTestCase
         $this->assertInstanceOf(\DateTime::class, $user->getCreatedAt());
         $this->assertInstanceOf(\DateTime::class, $user->getUpdatedAt());
         $this->assertIsString($user->getEmail());
+        $this->assertIsIterable($user->getApiTokens());
+        $this->assertGreaterThanOrEqual(1, $user->getApiTokens()->count());
+        foreach ($user->getApiTokens() as $apiToken) {
+            $this->assertInstanceOf(ApiToken::class, $apiToken);
+        }
         $this->expectException(\Exception::class);
         $user->addRole('Jibberish');
     }

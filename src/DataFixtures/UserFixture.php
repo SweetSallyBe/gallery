@@ -2,6 +2,7 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\ApiToken;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -58,6 +59,8 @@ class UserFixture extends Fixture
         $password = ($createFrontUser) ? 'FRONT_PASSWORD' : 'SECRET_PASSWORD';
         $encryptedPassword = $hasher->hashPassword($user, $password);
         $user->setPassword($encryptedPassword);
+        $apiToken = new ApiToken($user);
+        $user->addApiToken($apiToken);
 
         return $user;
     }

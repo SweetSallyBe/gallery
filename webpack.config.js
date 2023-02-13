@@ -60,6 +60,7 @@ Encore
     // enables Sass/SCSS support
     .enableSassLoader()
     .enablePostCssLoader()
+    .enableVueLoader(() => {}, {version: 3})
 
     // uncomment if you use TypeScript
     //.enableTypeScriptLoader()

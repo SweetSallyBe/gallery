@@ -1,13 +1,15 @@
 <template>
   {{ title }}
   <ul>
-    <li v-for="(artist, index) in artists" :key="index">
-      <a :href="artist.href">{{ artist.fullName }}</a>
+    <li v-for="(artist, index) in artists" :key="artist['@id']">
+      <a :href="artist['@id']">{{ artist.fullName }}</a>
     </li>
   </ul>
 </template>
 
 <script>
+import axios from 'axios';
+
 export default {
   name: 'artist-list',
   props: {
@@ -18,13 +20,12 @@ export default {
   },
   data() {
     return {
-      artists: [
-        {fullName: 'Tim Brouckaert', href: '#2'},
-        {fullName: 'Sara Micom', href: '#'},
-        {fullName: 'Moana Brouckaert', href: '#'},
-        {fullName: 'Ayco Brouckaert', href: '#'},
-      ]
+      artists: [],
     }
+  },
+  async mounted() {
+    const response = await axios.get('/api/artists');
+    this.artists = response.data['hydra:member'];
   }
 }
 </script>

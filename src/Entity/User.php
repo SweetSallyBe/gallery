@@ -31,7 +31,7 @@ class User extends AbstractEntity implements UserInterface, PasswordAuthenticate
     #[ORM\Column]
     private ?string $password = null;
 
-    #[ORM\OneToMany(mappedBy: 'user', targetEntity: ApiToken::class, cascade: ["persist"])]
+    #[ORM\OneToMany(mappedBy: 'user', targetEntity: ApiToken::class, cascade: ["persist"], orphanRemoval: true)]
     private Collection $apiTokens;
 
     public function __construct()

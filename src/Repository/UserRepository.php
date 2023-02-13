@@ -38,6 +38,17 @@ class UserRepository extends AbstractRepository implements PasswordUpgraderInter
         $this->save($user, true);
     }
 
+    public function findByEmailAndApiToken(string $email, string $apiToken): ?User
+    {
+        return $this->createQueryBuilder('u')
+            ->leftJoin('u.apiTokens', 'at')
+            ->where('u.email = :email')
+            ->andWhere('at.token = :apiToken')
+            ->setParameters(['email' => $email, 'apiToken' => $apiToken])
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
     /**
      * @return User[]
      */

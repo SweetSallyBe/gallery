@@ -4,7 +4,7 @@
 </template>
 
 <script>
-import ArtistsList from "../components/artists-list";
+import ArtistsList from "../components/artists";
 
 export default {
   name: 'Artists',

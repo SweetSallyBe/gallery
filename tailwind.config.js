@@ -3,6 +3,7 @@ module.exports = {
   content: [
     "./assets/**/*.js",
     "./assets/**/*.scss",
+    "./assets/**/*.vue",
     "./templates/**/*.html.twig",
     "./node_modules/tw-elements/dist/js/**/*.js"
   ],
@@ -11,5 +12,7 @@ module.exports = {
   },
   plugins: [
     require('tw-elements/dist/plugin')
+  ],
+  safelist: [
   ],
 }

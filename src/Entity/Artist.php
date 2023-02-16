@@ -21,7 +21,8 @@ use Symfony\Component\Validator\Constraints as Assert;
     operations: [
         new Get(),
         new GetCollection(),
-    ]
+    ],
+    paginationClientItemsPerPage: true,
 )]
 #[ApiFilter(PropertyFilter::class)]
 class Artist extends AbstractEntity

@@ -1,10 +1,10 @@
 <template>
-  <li :class="$style['item-style']">
-    <!--    <a :href="artist['@id']">{{ artist.fullName }}</a>-->
-    <a href="#">{{ artist.fullName }}</a>
-  </li>
-
+  <div>
+    <div><a :href="href">{{ artist.fullName }}</a></div>
+    <div><img src="https://picsum.photos/500"/></div>
+  </div>
 </template>
+
 <script>
 export default {
   name: 'artist-card',
@@ -12,12 +12,11 @@ export default {
     artist: {
       type: Object,
       required: true,
+    },
+    href: {
+      type: String,
+      required: true,
     }
-  }
+  },
 }
 </script>
-<style lang="scss" module>
-.item-style {
-  @apply border-solid border-b-rose-400;
-}
-</style>

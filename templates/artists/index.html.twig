@@ -1,15 +1,15 @@
 {% extends 'content.html.twig' %}
 {% block content %}
     {#    {% include '_/artists.html.twig' %} #}
-    <div id="artists-overview"></div>
-{% endblock %}
-
-{% block javascripts %}
-    {{ parent() }}
-    {{ encore_entry_script_tags('artists') }}
+    <div id="artists-overview" class="rounded border-solid border-b-rose-400"></div>
 {% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
     {{ encore_entry_link_tags('artists') }}
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('artists') }}
 {% endblock %}

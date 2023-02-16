@@ -1,7 +1,7 @@
 <template>
   <div>
     <div><a :href="href">{{ artist.fullName }}</a></div>
-    <div><img src="https://picsum.photos/500"/></div>
+    <div class="object-cover"><img src="https://picsum.photos/500"/></div>
   </div>
 </template>
 

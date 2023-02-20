@@ -13,8 +13,8 @@ class ArtistsController extends AbstractController
     public function index(ArtistRepository $artistRepository): Response
     {
         return $this->render('artists/index.html.twig', [
-            'title'     => 'Onze kunstenaars | SweetSally\'s Gallery',
-            'pageTitle' => 'Onze kunstenaars',
+            'title'     => 'Onze kunstenaars | Sally\'s Creative Makers',
+            'pageTitle' => 'Alle kunstenaars',
             'artists'   => $artistRepository->getAll(),
         ]);
     }

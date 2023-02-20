@@ -1,15 +1,16 @@
 {% extends 'index.html.twig' %}
 {% block content %}
     <div id="artists-overview" class=""></div>
+    <div><a href="{{ url('app_artists') }}">{% trans %}Alle creative makers{% endtrans %}</a></div>
 {% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
-    {{ encore_entry_link_tags('artists') }}
+    {{ encore_entry_link_tags('index') }}
 {% endblock %}
 
 {% block javascripts %}
     {{ parent() }}
-    {{ encore_entry_script_tags('artists') }}
+    {{ encore_entry_script_tags('index') }}
 {% endblock %}
 

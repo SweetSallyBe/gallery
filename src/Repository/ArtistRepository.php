@@ -32,4 +32,18 @@ class ArtistRepository extends AbstractRepository
             ->addOrderBy('a.firstName')
             ->getQuery()->getResult();
     }
+
+    public function getFront(): array
+    {
+        return $this->getFrontQuery()
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function getFrontQuery(string $alias = 'a'): \Doctrine\ORM\QueryBuilder
+    {
+        return $this->createQueryBuilder($alias)
+            ->select()
+            ->orderBy(sprintf('%s.createdAt', $alias), 'DESC');
+    }
 }

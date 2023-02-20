@@ -33,6 +33,15 @@ class ArtistRepositoryTest extends AbstractCustomTest
         }
     }
 
+    public function testGetFront()
+    {
+        $results = self::$repository->getFront();
+        //$this->assertLessThanOrEqual(4, count($results));
+        foreach ($results as $result) {
+            $this->assertInstanceOf(Artist::class, $result);
+        }
+    }
+
     public function testSave()
     {
         $artist = ArtistFixture::factory();

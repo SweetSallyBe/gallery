@@ -1,7 +1,6 @@
 <template>
-  <div>
+  <div style="background-image: url('https://picsum.photos/500')">
     <div><a :href="href">{{ artist.fullName }}</a></div>
-    <div class="object-cover"><img src="https://picsum.photos/500"/></div>
   </div>
 </template>
 
@@ -16,7 +15,7 @@ export default {
     href: {
       type: String,
       required: true,
-    }
+    },
   },
 }
 </script>

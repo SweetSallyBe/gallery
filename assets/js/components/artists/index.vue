@@ -1,9 +1,9 @@
 <template>
   {{ title }}
-  <div class="flex relative h-screen">
+  <div class="grid grid-cols-3 gap-4 h-screen mb-5">
     <artist-card
         v-for="(artist, index) in artists"
-        :class="'bg-cover border border-blue-800 absolute ' + ' ' + getSize('width', index) + ' ' + getSize('height', index) + ' ' + getSize('xpos', index) + ' ' + getSize('ypos', index)"
+        :class="'bg-cover rounded-2xl ' + getClasses(index)"
         :artist="artist"
         :href="artist['@id']"
         :index="index"
@@ -36,26 +36,15 @@ export default {
     }
   },
   methods: {
-    getSize(format, index) {
-      let vals;
-      switch (format) {
-        case 'width':
-          vals = ['w-4/12', 'w-2/12', 'w-4/12', 'w-2/12', 'w-1/12'];
-          break;
-        case 'height':
-          vals = ['h-64', 'h-72', 'h-80', 'h-64', 'h-48'];
-          break;
-        case 'xpos':
-          vals = ['left-1/4', 'left-0', 'left-1/2', 'right-0', 'right-7'];
-          break;
-        case 'ypos':
-          vals = ['top-0', 'bottom-0', 'top-1/2', 'top-0', 'bottom-0'];
-          break;
-        default:
-          return '';
-      }
+    getClasses(index) {
+      let vals = [
+        'col-span-2',
+        'col-span-1',
+        'col-span-1',
+        'col-span-2',
+      ]
       return vals[index];
-    }
+    },
   },
   async mounted() {
     const response = await axios.get('/api/artists?itemsPerPage=4&front=true', {

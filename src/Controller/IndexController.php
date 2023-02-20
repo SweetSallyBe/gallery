@@ -9,13 +9,23 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class IndexController extends AbstractController
 {
-    #[Route('/index', name: 'app_index')]
+    //#[Route('/index', name: 'app_index')]
+    //public function index(ArtistRepository $artistRepository): Response
+    //{
+    //    return $this->render('index/index.html.twig', [
+    //        'artists' => $artistRepository->getAll(),
+    //        'title'   => 'SweetSally\'s Gallery',
+    //        'images'  => $this->getImages(),
+    //    ]);
+    //}
+
+    #[Route('/', name: 'index')]
     public function index(ArtistRepository $artistRepository): Response
     {
         return $this->render('index/index.html.twig', [
-            'artists' => $artistRepository->getAll(),
-            'title'   => 'SweetSally\'s Gallery',
-            'images'  => $this->getImages(),
+            'title'     => 'Onze kunstenaars | Sally\'s Creative Makers',
+            'pageTitle' => 'Sally\'s Creative Makers',
+            'artists'   => $artistRepository->getAll(),
         ]);
     }
 

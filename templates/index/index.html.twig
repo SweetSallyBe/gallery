@@ -1,13 +1,15 @@
-{% extends 'base.html.twig' %}
-
-{% block title %}{{ title }}{% endblock %}
-
-{% block body %}
-    <div class="home-image-carousel w-screen">
-        {% include '_/carousel.html.twig' with{'id': 'home-carousel', 'images': images} %}
-    </div>
-    <div class="home-content max-w-screen-lg mx-auto">
-        <h1>Onze artiesten</h1>
-        {% include '_/artists.html.twig' with {artists: artists} %}
-    </div>
+{% extends 'index.html.twig' %}
+{% block content %}
+    <div id="artists-overview" class=""></div>
 {% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {{ encore_entry_link_tags('artists') }}
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('artists') }}
+{% endblock %}
+

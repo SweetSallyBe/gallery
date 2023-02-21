@@ -4,7 +4,8 @@
     <div>
       {{ artist.about }}
     </div>
-    <p class="underline"><a :href="href">Meer info</a></p>
+    <div><p class="underline"><a :href="href">Meer info</a></p></div>
+    <div class="h-32">works</div>
   </div>
 </template>
 <script>

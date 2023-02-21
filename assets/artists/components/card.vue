@@ -1,20 +1,20 @@
 <template>
-  <div v-if="!(index%2)" class="grid grid-cols-4 h-48">
+  <div v-if="!(index%2)" class="grid grid-cols-4 py-4 rounded-2xl">
     <artist-card-photo
-        :class="'border ' + getWidth('left', index)"
+        :class="'rounded-l-2xl ' + getWidth('left', index)"
     />
     <artist-card-detail
-        :class="'border ' + getWidth('right', index)"
+        :class="'bg-gray-100/75 p-4 rounded-r-2xl ' + getWidth('right', index)"
         :artist="artist" :href="href"
     />
   </div>
-  <div v-else class="grid grid-cols-4 h-48">
+  <div v-else class="grid grid-cols-4 py-4 rounded-2xl">
     <artist-card-detail
-        :class="'border ' + getWidth('left', index)"
+        :class="'bg-gray-100/75 p-4 rounded-l-2xl ' + getWidth('left', index)"
         :artist="artist" :href="href"
     />
     <artist-card-photo
-        :class="'border ' + getWidth('right', index)"
+        :class="'rounded-r-2xl ' + getWidth('right', index)"
     />
   </div>
 </template>

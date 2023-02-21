@@ -1,5 +1,4 @@
 <template>
-<!--  <div class="grid grid-cols-4">-->
   <div class="">
     <artist-card
         v-for="(artist, index) in artists"

@@ -22,6 +22,7 @@ Encore
      */
     .addEntry('app', './assets/app.js')
     .addEntry('index', './assets/index.js')
+    .addEntry('artists', './assets/artists.js')
     .addStyleEntry('tailwind', './assets/tailwind.scss')
 
     // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)

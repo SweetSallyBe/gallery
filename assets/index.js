@@ -1,5 +1,4 @@
 import {createApp} from "vue";
-import Artists from './index/index';
+import Index from '@/index/index.vue';
 
-createApp(Artists).mount('#artists-overview');
-
+createApp(Index).mount('#index-overview');

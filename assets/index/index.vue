@@ -1,14 +1,14 @@
 <template>
-  <artists-list :title="title"/>
+  <index-works/>
 </template>
 
 <script>
-import ArtistsList from "./components/artists";
+import IndexWorks from "@/index/components/works";
 
 export default {
-  name: 'Artists',
+  name: 'Index',
   components: {
-    ArtistsList,
+    IndexWorks,
   },
   data() {
     return {}

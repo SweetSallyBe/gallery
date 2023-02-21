@@ -2,6 +2,9 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
 use App\Repository\WorkRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -9,6 +12,14 @@ use SweetSallyBe\Helpers\Entity\AbstractEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: WorkRepository::class)]
+#[ApiResource(
+    description: "Our world renowned creative works",
+    operations: [
+        new Get(),
+        new GetCollection(),
+    ],
+    paginationClientItemsPerPage: true,
+)]
 class Work extends AbstractEntity
 {
     #[ORM\Column(length: 255)]

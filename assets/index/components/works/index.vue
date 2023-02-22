@@ -1,5 +1,5 @@
 <template>
-  <div class="grid grid-cols-3 gap-4 h-screen mb-5">
+  <div class="grid grid-cols-3 gap-4 mb-5">
     <index-work-card
         v-for="(work, index) in works"
         :class="'bg-cover h-64 rounded-2xl ' + getColspans(index)"
@@ -27,7 +27,7 @@ export default {
     }
   },
   async mounted() {
-    const response = await axios.get('/api/works?itemsPerPage=20', {
+    const response = await axios.get('/api/works?itemsPerPage=4', {
       headers: {
         email: jsLib.API_EMAIL,
         'X-AUTH-TOKEN': jsLib.API_TOKEN

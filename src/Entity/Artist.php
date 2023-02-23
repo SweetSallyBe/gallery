@@ -85,7 +85,7 @@ class Artist extends AbstractEntity
     #[ORM\OneToMany(mappedBy: 'artist', targetEntity: Work::class, cascade: ['persist'], orphanRemoval: true)]
     private Collection $works;
 
-    #[ORM\OneToMany(mappedBy: 'artist', targetEntity: Photo::class)]
+    #[ORM\OneToMany(mappedBy: 'artist', targetEntity: Photo::class, cascade: ['persist'], orphanRemoval: true)]
     private Collection $photos;
 
     public function __construct(string $firstName, string $lastName)

@@ -5,6 +5,7 @@ namespace App\Tests\Entity;
 use App\DataFixtures\ArtistFixture;
 use App\DataFixtures\WorkFixture;
 use App\Entity\Artist;
+use App\Entity\Photo;
 use App\Entity\Work;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -30,6 +31,11 @@ class WorkTest extends KernelTestCase
         $this->assertInstanceOf(\DateTime::class, $work->getUpdatedAt());
         $this->assertIsString($work->getCreatedAtFormatted());
         $this->assertIsString($work->getUpdatedAtFormatted());
+        foreach ($work->getPhotos() as $photo) {
+            $this->assertInstanceOf(Photo::class, $photo);
+            $this->assertFileExists($photo->getImage());
+        }
+        $this->unlinkPhotos($work);
     }
 
     /**
@@ -47,6 +53,8 @@ class WorkTest extends KernelTestCase
         $errors = self::$validator->validate($work2);
         $this->assertEquals($numberOfErrorsExpected, $errors->count());
         $work2->$setMethod($work->$getMethod());
+        $this->unlinkPhotos($work);
+        $this->unlinkPhotos($work2);
     }
 
     private function dataProviderValidation(): array
@@ -59,5 +67,12 @@ class WorkTest extends KernelTestCase
             ['price', '-3.9', 1],
             ['price', '0.9', 0],
         ];
+    }
+
+    private function unlinkPhotos(Work $work): void
+    {
+        foreach ($work->getPhotos() as $photo) {
+            unlink($photo->getImage());
+        }
     }
 }

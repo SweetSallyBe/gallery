@@ -28,7 +28,7 @@ class PhotoFixture extends Fixture
     public static function factory(): Photo
     {
         $faker = Factory::create();
-        $dir = realpath(__DIR__ . '/../../public/uploads/works');
+        $dir = realpath(__DIR__ . '/../../public/uploads/works-test');
         $photo = new Photo($faker->realText());
         $photo->setDescription($faker->realText(500));
         $photo->setImage($faker->image($dir, 800, 600, 'art'));

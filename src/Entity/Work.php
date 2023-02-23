@@ -41,7 +41,7 @@ class Work extends AbstractEntity
     #[ORM\JoinColumn(nullable: false)]
     private ?Artist $artist = null;
 
-    #[ORM\OneToMany(mappedBy: 'work', targetEntity: Photo::class)]
+    #[ORM\OneToMany(mappedBy: 'work', targetEntity: Photo::class, cascade: ['persist'], orphanRemoval: true)]
     private Collection $photos;
 
     public function __construct(string $title)

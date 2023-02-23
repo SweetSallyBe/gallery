@@ -1,39 +1,62 @@
 <template>
-  <div class="grid grid-cols-3 gap-4 mb-5">
-    <index-work-card
-        v-for="(work, index) in works"
-        :class="'bg-cover h-64 rounded-2xl ' + getColspans(index)"
-        :work="work"
-        :href="work.artist"
-    />
-  </div>
+  <section :class="$style.component">
+    <div :class="$style['container-outer']">
+      <div :class="$style['container-inner']">
+        <index-works-block
+            v-for="(work, index) in works"
+            :worksList="work"
+            :parent-index="index"
+        />
+      </div>
+    </div>
+  </section>
 </template>
+
 <script>
-import axios from "axios";
-import * as jsLib from "@/js/lib.js";
-import IndexWorkCard from "@/index/components/works/card";
+import {randomize} from "@/js/lib.js";
+import {getWorks} from "@/js/services/works-services";
+import IndexWorksBlock from "@/index/components/works/block";
 
 export default {
   name: 'IndexWorks',
-  components: {IndexWorkCard},
+  components: {IndexWorksBlock},
   data() {
     return {
       works: [],
     }
   },
-  methods: {
-    getColspans(index) {
-      return jsLib.getColspans(index);
-    }
-  },
   async mounted() {
-    const response = await axios.get('/api/works?itemsPerPage=4', {
-      headers: {
-        email: jsLib.API_EMAIL,
-        'X-AUTH-TOKEN': jsLib.API_TOKEN
+    let response;
+    try {
+      response = await getWorks(6);
+    } catch (e) {
+      console.log(e);
+    }
+    let result = randomize(response.data['hydra:member']);
+
+    let allWorks = [];
+    let newList = [];
+    for (const key in result) {
+      if (key % 3 === 0) {
+        newList = [];
+        allWorks.push(newList);
       }
-    });
-    this.works = jsLib.randomize(response.data['hydra:member']);
+      newList.push(result[key]);
+    }
+    this.works = allWorks;
   }
 }
 </script>
+
+<style lang="scss" module>
+.component {
+  @apply overflow-hidden text-neutral-700;
+
+  .container-outer {
+    @apply container mx-auto px-5 py-2 lg:px-32 lg:pt-24;
+    .container-inner {
+      @apply -m-1 flex flex-wrap md:-m-2;
+    }
+  }
+}
+</style>

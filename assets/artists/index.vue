@@ -9,9 +9,8 @@
   </div>
 </template>
 <script>
+import {getArtists} from "@/js/services/artists-services";
 import ArtistCard from "@/artists/components/card";
-import axios from "axios";
-import * as jsLib from "@/js/lib.js";
 
 export default {
   name: 'ArtistOverview',
@@ -25,12 +24,12 @@ export default {
     }
   },
   async mounted() {
-    const response = await axios.get('/api/artists?itemsPerPage=100', {
-      headers: {
-        email: jsLib.API_EMAIL,
-        'X-AUTH-TOKEN': jsLib.API_TOKEN
-      }
-    });
+    let response;
+    try {
+      response = await getArtists(100);
+    } catch (e) {
+      console.log(e);
+    }
     this.artists = response.data['hydra:member'];
   }
 }

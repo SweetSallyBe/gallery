@@ -12,3 +12,8 @@ import './styles/app.css';
 
 // start the Stimulus application
 // import './bootstrap';
+
+import Navbar from "@/index/components/navbar";
+import {createApp} from "vue";
+
+createApp(Navbar).mount('#navbar');

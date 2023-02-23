@@ -6,6 +6,8 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use App\Repository\WorkRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use SweetSallyBe\Helpers\Entity\AbstractEntity;
@@ -39,10 +41,14 @@ class Work extends AbstractEntity
     #[ORM\JoinColumn(nullable: false)]
     private ?Artist $artist = null;
 
+    #[ORM\OneToMany(mappedBy: 'work', targetEntity: Photo::class)]
+    private Collection $photos;
+
     public function __construct(string $title)
     {
         parent::__construct();
         $this->title = $title;
+        $this->photos = new ArrayCollection();
     }
 
     public function getTitle(): ?string
@@ -89,6 +95,36 @@ class Work extends AbstractEntity
     public function setArtist(?Artist $artist): self
     {
         $this->artist = $artist;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Photo>
+     */
+    public function getPhotos(): Collection
+    {
+        return $this->photos;
+    }
+
+    public function addPhoto(Photo $photo): self
+    {
+        if (!$this->photos->contains($photo)) {
+            $this->photos->add($photo);
+            $photo->setWork($this);
+        }
+
+        return $this;
+    }
+
+    public function removePhoto(Photo $photo): self
+    {
+        if ($this->photos->removeElement($photo)) {
+            // set the owning side to null (unless already changed)
+            if ($photo->getWork() === $this) {
+                $photo->setWork(null);
+            }
+        }
 
         return $this;
     }

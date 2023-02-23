@@ -85,12 +85,16 @@ class Artist extends AbstractEntity
     #[ORM\OneToMany(mappedBy: 'artist', targetEntity: Work::class, cascade: ['persist'], orphanRemoval: true)]
     private Collection $works;
 
+    #[ORM\OneToMany(mappedBy: 'artist', targetEntity: Photo::class)]
+    private Collection $photos;
+
     public function __construct(string $firstName, string $lastName)
     {
         parent::__construct();
         $this->firstName = $firstName;
         $this->lastName = $lastName;
         $this->works = new ArrayCollection();
+        $this->photos = new ArrayCollection();
     }
 
     public function getFirstName(): ?string
@@ -262,6 +266,36 @@ class Artist extends AbstractEntity
             // set the owning side to null (unless already changed)
             if ($work->getArtist() === $this) {
                 $work->setArtist(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Photo>
+     */
+    public function getPhotos(): Collection
+    {
+        return $this->photos;
+    }
+
+    public function addPhoto(Photo $photo): self
+    {
+        if (!$this->photos->contains($photo)) {
+            $this->photos->add($photo);
+            $photo->setArtist($this);
+        }
+
+        return $this;
+    }
+
+    public function removePhoto(Photo $photo): self
+    {
+        if ($this->photos->removeElement($photo)) {
+            // set the owning side to null (unless already changed)
+            if ($photo->getArtist() === $this) {
+                $photo->setArtist(null);
             }
         }
 

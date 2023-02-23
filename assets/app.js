@@ -14,6 +14,8 @@ import './styles/app.css';
 // import './bootstrap';
 
 import Navbar from "@/index/components/navbar";
+import Footer from "@/index/components/footer";
 import {createApp} from "vue";
 
 createApp(Navbar).mount('#navbar');
+createApp(Footer).mount('#footer');

@@ -6,9 +6,12 @@ use App\Repository\PhotoRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use SweetSallyBe\Helpers\Entity\AbstractEntity;
+use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
+use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 #[ORM\Entity(repositoryClass: PhotoRepository::class)]
+#[Vich\Uploadable]
 class Photo extends AbstractEntity
 {
     public function __construct(string $title)
@@ -21,6 +24,9 @@ class Photo extends AbstractEntity
     #[Assert\NotBlank]
     #[Assert\Length(min: 1, max: 255)]
     private ?string $image = null;
+
+    #[Vich\UploadableField(mapping: 'photos', fileNameProperty: 'image')]
+    private ?File $imageFile = null;
 
     #[ORM\Column(nullable: true)]
     private ?int $sequence = null;
@@ -109,5 +115,24 @@ class Photo extends AbstractEntity
         $this->description = $description;
 
         return $this;
+    }
+
+    /**
+     * @return File|null
+     */
+    public function getImageFile(): ?File
+    {
+        return $this->imageFile;
+    }
+
+    /**
+     * @param File|null $imageFile
+     */
+    public function setImageFile(?File $imageFile): void
+    {
+        $this->imageFile = $imageFile;
+        if (null != $imageFile){
+            $this->setUpdatedAt(new \DateTime());
+        }
     }
 }

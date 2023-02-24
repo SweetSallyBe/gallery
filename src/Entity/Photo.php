@@ -14,7 +14,7 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
 #[Vich\Uploadable]
 class Photo extends AbstractEntity
 {
-    public function __construct(string $title)
+    public function __construct(?string $title = null)
     {
         parent::__construct();
         $this->setTitle($title);
@@ -50,7 +50,7 @@ class Photo extends AbstractEntity
         return $this->image;
     }
 
-    public function setImage(string $image): self
+    public function setImage(?string $image): self
     {
         $this->image = $image;
 
@@ -98,7 +98,7 @@ class Photo extends AbstractEntity
         return $this->title;
     }
 
-    public function setTitle(string $title): self
+    public function setTitle(?string $title = null): self
     {
         $this->title = $title;
 

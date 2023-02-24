@@ -25,9 +25,9 @@ class PhotoTest extends KernelTestCase
         $this->assertIsString($photo->getDescription());
         $this->assertInstanceOf(\DateTime::class, $photo->getCreatedAt());
         $this->assertInstanceOf(\DateTime::class, $photo->getUpdatedAt());
-        $this->assertFileExists($photo->getImage());
-        unlink($photo->getImage());
-        $this->assertFileDoesNotExist($photo->getImage());
+        $this->assertFileExists(PhotoFixture::getPhotoPath() . $photo->getImage());
+        unlink(PhotoFixture::getPhotoPath() . $photo->getImage());
+        $this->assertFileDoesNotExist(PhotoFixture::getPhotoPath() . $photo->getImage());
 
     }
 
@@ -40,14 +40,14 @@ class PhotoTest extends KernelTestCase
         $errors = self::$validator->validate($photo);
         $this->assertEquals(0, $errors->count());
         $photo2 = PhotoFixture::factory();
-        $file = $photo2->getImage();
+        $file = PhotoFixture::getPhotoPath() . $photo2->getImage();
         $setMethod = 'set' . ucfirst($property);
         $getMethod = 'get' . ucfirst($property);
         $photo2->$setMethod($value);
         $errors = self::$validator->validate($photo2);
         $this->assertEquals($numberOfErrorsExpected, $errors->count());
         $photo2->$setMethod($photo->$getMethod());
-        unlink($photo->getImage());
+        unlink(PhotoFixture::getPhotoPath() . $photo->getImage());
         unlink($file);
     }
 

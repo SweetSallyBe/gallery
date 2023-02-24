@@ -26,7 +26,8 @@ class ArtistCrudController extends AbstractCrudController
         yield TextField::new('lastName', 'Naam');
         yield TextField::new('displayName', 'Weergavenaam');
         yield TextField::new('mail');
-        yield FormField::addPanel('Contact details')->collapsible(); //->renderCollapsed();
+        yield CollectionField::new('photos', 'Photos')->useEntryCrudForm(PhotoCrudController::class);
+        yield FormField::addPanel('Contact details')->collapsible()->renderCollapsed();
         yield TextField::new('contactAddressStreet')->hideOnIndex();
         yield TextField::new('contactAddressNumber')->hideOnIndex();
         yield TextField::new('contactAddressZip')->hideOnIndex();

@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Work;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\CollectionField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\MoneyField;
@@ -23,6 +24,7 @@ class WorkCrudController extends AbstractCrudController
         yield TextField::new('title');
         yield TextareaField::new('description')->hideOnIndex();
         yield MoneyField::new('price')->setCurrency('EUR')->setStoredAsCents(false);
+        yield CollectionField::new('photos', 'Fotos')->useEntryCrudForm(PhotoCrudController::class);
         yield DateField::new('createdAt')->onlyOnIndex();
         yield DateField::new('updatedAt')->onlyOnIndex();
     }

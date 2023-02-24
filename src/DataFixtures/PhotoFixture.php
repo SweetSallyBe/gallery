@@ -19,9 +19,10 @@ class PhotoFixture extends Fixture
 
     public static function getPhotoPath(): string|false
     {
-        //$dir = realpath(__DIR__ . '/../../public/uploads/works-test');
-        $dir = realpath(__DIR__ . '/../../public/uploads/works');
-        if ($dir){
+        $dir = ($_ENV['APP_ENV'] === 'test')
+            ? realpath(__DIR__ . '/../../public/uploads/works-test')
+            : realpath(__DIR__ . '/../../public/uploads/works');
+        if ($dir) {
             return $dir . '/';
         }
         return false;

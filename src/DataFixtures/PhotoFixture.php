@@ -17,21 +17,30 @@ class PhotoFixture extends Fixture
         $this->repository = $repository;
     }
 
+    public static function getPhotoPath(): string|false
+    {
+        //$dir = realpath(__DIR__ . '/../../public/uploads/works-test');
+        $dir = realpath(__DIR__ . '/../../public/uploads/works');
+        if ($dir){
+            return $dir . '/';
+        }
+        return false;
+    }
+
     public function load(ObjectManager $manager): void
     {
-        for ($i = 0; $i <= 10; $i++) {
-            $artist = self::factory();
-            $this->repository->save($artist);
-        }
+        //for ($i = 0; $i <= 10; $i++) {
+        //    $artist = self::factory();
+        //    $this->repository->save($artist);
+        //}
     }
 
     public static function factory(): Photo
     {
         $faker = Factory::create();
-        $dir = realpath(__DIR__ . '/../../public/uploads/works-test');
         $photo = new Photo($faker->realText());
         $photo->setDescription($faker->realText(500));
-        $photo->setImage($faker->image($dir, 800, 600, 'art'));
+        $photo->setImage($faker->image(self::getPhotoPath(), 800, 600, 'art', false));
         $photo->setUpdatedAt(new \DateTime());
         unset($faker);
         return $photo;

@@ -131,7 +131,7 @@ class Photo extends AbstractEntity
     public function setImageFile(?File $imageFile): void
     {
         $this->imageFile = $imageFile;
-        if (null != $imageFile){
+        if (null != $imageFile) {
             $this->setUpdatedAt(new \DateTime());
         }
     }

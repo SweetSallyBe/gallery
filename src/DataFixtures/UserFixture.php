@@ -24,10 +24,12 @@ class UserFixture extends Fixture
 
     public function load(ObjectManager $manager): void
     {
+        $admin = self::factoryAdminUser($this->passwordHasher);
+        $this->repository->save($admin);
         $front = self::factoryFrontUser($this->passwordHasher);
         $this->repository->save($front);
         for ($i = 0; $i <= 10; $i++) {
-            $user = self::factory($this->passwordHasher, $i % 2);
+            $user = self::factory($this->passwordHasher);
             $this->repository->save($user);
         }
     }
@@ -35,6 +37,11 @@ class UserFixture extends Fixture
     public static function factory(UserPasswordHasher $hasher, bool $addAdminRole = false): User
     {
         return self::createUser($hasher, $addAdminRole, false);
+    }
+
+    public static function factoryAdminUser(UserPasswordHasher $hasher): User
+    {
+        return self::createUser($hasher, true, false);
     }
 
     public static function factoryFrontUser(UserPasswordHasher $hasher): User
@@ -46,7 +53,9 @@ class UserFixture extends Fixture
     {
         $faker = Factory::create();
         $user = new User();
-        $user->setEmail(($createFrontUser) ? 'front@sweetsally.be' : $faker->email());
+        $user->setEmail(
+            ($createFrontUser) ? 'front@sweetsally.be' : (($addAdminRole) ? 'tim.brouckaert@gmail.com' : $faker->email())
+        );
         $user->setCreatedAt(new \DateTime());
         $user->setUpdatedAt($faker->dateTime());
         $user->addRole(User::ROLE_USER);

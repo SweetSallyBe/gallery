@@ -29,6 +29,9 @@ class AppApiAuthenticator extends AbstractAuthenticator
 
     public function supports(Request $request): ?bool
     {
+        if ((str_contains($request->getRequestUri(), '/login')) || str_contains($request->getRequestUri(), '/admin')) {
+            return false;
+        }
         return $request->headers->has('X-AUTH-TOKEN') && $request->headers->has('email');
     }
 

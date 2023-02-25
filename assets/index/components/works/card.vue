@@ -5,17 +5,24 @@
         :class="$style.image"
         :src="getPhotoSource"/></div>
     <div :class="$style.title">
-      <a :href="href">{{ work.title.substr(1, 25) }}</a></div>
+      <a :href="getArtistHref">{{ work.title.substr(1, 25) }}</a></div>
   </div>
 </template>
 
 <script>
 
 import {PATH_PHOTOS} from "@/js/lib";
+import {URL_ARTISTS} from "@/js/lib";
 
 export default {
   name: 'IndexWorkCard',
   computed: {
+    getArtistHref(){
+      const artist = this.work.artist;
+      const artistArray = artist.split('/');
+      const artistId = artistArray[artistArray.length - 1]
+      return URL_ARTISTS + artistId + '/fake-name';
+    },
     getPhotoSource() {
       const firstPhoto = this.work.photos[0];
       if (firstPhoto) {
@@ -28,10 +35,6 @@ export default {
     }
   },
   props: {
-    href: {
-      type: String,
-      required: true,
-    },
     work: {
       type: Object,
       required: true

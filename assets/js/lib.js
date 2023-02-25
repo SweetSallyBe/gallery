@@ -1,4 +1,5 @@
 export const PATH_PHOTOS = '/uploads/works/'
+export const URL_ARTISTS = '/artist/'
 
 /**
  *

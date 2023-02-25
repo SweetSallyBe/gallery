@@ -1,17 +1,32 @@
 <template>
   <div :class="$style.component">
     <div><img
-        alt="gallery"
+        :alt="work.title"
         :class="$style.image"
-        src="https://picsum.photos/500"/></div>
+        :src="getPhotoSource"/></div>
     <div :class="$style.title">
       <a :href="href">{{ work.title.substr(1, 25) }}</a></div>
   </div>
 </template>
 
 <script>
+
+import {PATH_PHOTOS} from "@/js/lib";
+
 export default {
   name: 'IndexWorkCard',
+  computed: {
+    getPhotoSource() {
+      const firstPhoto = this.work.photos[0];
+      if (firstPhoto) {
+        return PATH_PHOTOS + firstPhoto.image;
+      }
+      return '';
+    },
+    getPhotoAlt() {
+      return this.work.title + this.work.artist.firstName + this.work.artist.lastName;
+    }
+  },
   props: {
     href: {
       type: String,

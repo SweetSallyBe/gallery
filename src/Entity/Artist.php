@@ -214,6 +214,16 @@ class Artist extends AbstractEntity
         return $this;
     }
 
+    public function getContactAddress(): ?string
+    {
+        return implode(
+            ', ',
+            [trim($this->getContactAddressStreet() . ' ' . $this->getContactAddressNumber()),
+             trim($this->getContactAddressZip() . ' ' . $this->getContactAddressCity()),
+             trim($this->getContactAddressCountry())]
+        );
+    }
+
     public function getContactPhoneHome(): ?string
     {
         return $this->contactPhoneHome;

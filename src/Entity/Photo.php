@@ -93,6 +93,11 @@ class Photo extends AbstractEntity
         return $this;
     }
 
+    public function getAlt(): ?string
+    {
+        return $this->getTitle();
+    }
+
     public function getTitle(): ?string
     {
         return $this->title;
@@ -134,5 +139,10 @@ class Photo extends AbstractEntity
         if (null != $imageFile) {
             $this->setUpdatedAt(new \DateTime());
         }
+    }
+
+    public function getSrc(): string
+    {
+        return '/uploads/works/' . $this->getImage();
     }
 }

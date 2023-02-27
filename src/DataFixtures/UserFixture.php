@@ -69,7 +69,10 @@ class UserFixture extends Fixture
         $encryptedPassword = $hasher->hashPassword($user, $password);
         $user->setPassword($encryptedPassword);
         $apiToken = new ApiToken($user);
-        $apiToken->setToken('MY_SECRET_TOKEN');
+        $token = ($createFrontUser)
+            ? 'acbefbbac194ea80dd5a27d5d0ce21e616d8e4045dba57aa4bcbce810e545b9714c99f870cd9b7ddc442351b92179ffade2aa348f52fa2391b7cfdc991b997aa'
+            : 'MY_SECRET_TOKEN';
+        $apiToken->setToken($token);
         $user->addApiToken($apiToken);
 
         return $user;

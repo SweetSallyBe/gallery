@@ -25,3 +25,6 @@
 npm-debug.log
 yarn-error.log
 ###< symfony/webpack-encore-bundle ###
+src/DataFixtures/images
+docs/tailwind-starter-kit-main
+public/uploads/works

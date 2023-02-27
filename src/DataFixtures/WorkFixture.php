@@ -32,7 +32,7 @@ class WorkFixture extends Fixture
         $work->setDescription($faker->realText());
         $work->setPrice($faker->randomFloat(2, 0, 9999999));
         $work->setUpdatedAt($faker->dateTime());
-        $numberOfPhotos = rand(1, 3);
+        $numberOfPhotos = rand(1, 10);
         for ($i = 0; $i <= $numberOfPhotos; $i++) {
             $work->addPhoto(PhotoFixture::factory());
         }

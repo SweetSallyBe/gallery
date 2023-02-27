@@ -33,7 +33,7 @@ class ArtistFixture extends Fixture
         if ($setDisplayName) {
             $artist->setDisplayName($faker->company());
         }
-        $artist->setAbout($faker->realText());
+        $artist->setAbout($faker->realText(1000));
         $artist->setContactAddressStreet($faker->streetName());
         $artist->setContactAddressNumber($faker->buildingNumber());
         $artist->setContactAddressZip($faker->numberBetween(1000, 9999));
@@ -42,11 +42,11 @@ class ArtistFixture extends Fixture
         $artist->setContactPhoneHome($faker->phoneNumber());
         $artist->setContactPhoneMobile($faker->phoneNumber());
         $artist->setMail($faker->email());
-        $numberOfWorks = rand(1, 3);
+        $numberOfWorks = rand(1, 15);
         for ($i = 0; $i <= $numberOfWorks; $i++) {
             $artist->addWork(WorkFixture::factory());
         }
-        $numberOfPhotos = rand(1, 3);
+        $numberOfPhotos = rand(1, 5);
         for ($i = 0; $i <= $numberOfPhotos; $i++) {
             $artist->addPhoto(PhotoFixture::factory());
         }

@@ -41,7 +41,7 @@ class PhotoFixture extends Fixture
         $faker = Factory::create();
         $photo = new Photo($faker->realText());
         $photo->setDescription($faker->realText(500));
-        $photo->setImage($faker->image(self::getPhotoPath(), 800, 600, 'art', false));
+        $photo->setImage('work ' . sprintf('%02s', rand(1, 16)) . '.jpg');
         $photo->setUpdatedAt(new \DateTime());
         unset($faker);
         return $photo;

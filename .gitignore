@@ -28,3 +28,7 @@ yarn-error.log
 src/DataFixtures/images
 docs/tailwind-starter-kit-main
 public/uploads/works
+
+###> liip/imagine-bundle ###
+/public/media/cache/
+###< liip/imagine-bundle ###

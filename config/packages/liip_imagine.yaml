@@ -1,0 +1,22 @@
+# Documentation on how to configure the bundle can be found at: https://symfony.com/doc/current/bundles/LiipImagineBundle/basic-usage.html
+liip_imagine:
+  # valid drivers options include "gd" or "gmagick" or "imagick"
+  driver: "gd"
+  resolvers:
+    # setup the default resolver
+    default:
+      # use the default web path
+      web_path: ~
+#  loaders:
+#    default:
+#      filesystem:
+#        data_root: "%kernel.project_dir%"
+  filter_sets:
+
+    # use the default cache configuration
+#    cache: ~
+
+    artist_index_carousel:
+      quality: 75
+      filters:
+#        thumbnail: { size: [ 600,400 ], mode: outbound }

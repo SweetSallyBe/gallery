@@ -19,10 +19,9 @@
         {% for image in images %}
             <div class="carousel-item {{ loop.index == 1 ? 'active' : '' }} float-left w-full">
                 <img
-                        src="{{ image.src }}"
                         class="block w-full"
                         alt="{{ image.alt }}"
-                />
+                        src="{{ asset(image.src) | imagine_filter(filter) }}"/>
             </div>
         {% endfor %}
     </div>

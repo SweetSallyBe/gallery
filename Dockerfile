@@ -16,7 +16,9 @@ RUN apt-get update && apt-get install -y \
 RUN wget https://getcomposer.org/download/latest-stable/composer.phar \
     && mv composer.phar /usr/bin/composer && chmod +x /usr/bin/composer
 
-COPY docker/apache.conf /etc/apache2/sites-enabled/000-default.conf
+RUN cd /usr/local/etc/php/conf.d/ && \
+  echo 'memory_limit = 2G' >> /usr/local/etc/php/conf.d/docker-php-memlimit.ini
+
 COPY . /var/www
 
 WORKDIR /var/www

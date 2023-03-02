@@ -7,16 +7,20 @@ liip_imagine:
     default:
       # use the default web path
       web_path: ~
-#  loaders:
-#    default:
-#      filesystem:
-#        data_root: "%kernel.project_dir%"
+  #  loaders:
+  #    default:
+  #      filesystem:
+  #        data_root: "%kernel.project_dir%"
   filter_sets:
 
     # use the default cache configuration
-#    cache: ~
+    #    cache: ~
 
     artist_index_carousel:
       quality: 75
       filters:
-#        thumbnail: { size: [ 600,400 ], mode: outbound }
+        thumbnail: { size: [ 600,400 ], mode: outbound }
+    artist_index_work_carousel:
+      quality: 75
+      filters:
+        thumbnail: { size: [ 100,80 ], mode: outbound }

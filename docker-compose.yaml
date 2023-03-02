@@ -15,7 +15,7 @@ services:
     volumes:
       - ./var/mysql:/var/lib/mysql
   apache:
-    container_name: gallery_apache
+    container_name: gallery_server
     build: .
     depends_on:
       - database

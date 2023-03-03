@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Repository\ArtistRepository;
+use App\Repository\WorkRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -39,5 +40,39 @@ class ArtistsController extends AbstractController
              'pageTitle' => $artist->getFullName(),
              'artist'    => $artist]
         );
+    }
+
+    #[Route('/artist/{artistId}/{artistName}/{workId}/{workName}', name: 'app_artist_work')]
+    public function work(ArtistRepository $artistRepository, WorkRepository $workRepository, int $artistId, string $artistName,
+        int $workId, string $workName
+    ) {
+        $redirect = false;
+        $artist = $artistRepository->find($artistId);
+        $work = $workRepository->find($workId);
+        if (!$artist) {
+            throw new \Exception('Artist not found');
+        }
+        if (!$work) {
+            throw new \Exception('Work not found');
+        }
+
+        if ($artist->getFullName() != $artistName) {
+            $redirect = true;
+        }
+        if ($work->getTitle() != $workName) {
+            $redirect = true;
+        }
+
+        if ($redirect) {
+            return $this->redirectToRoute(
+                'app_artist_work',
+                ['artistId'   => $artist->getId(),
+                 'artistName' => $artist->getFullName(),
+                 'workId'     => $work->getId(),
+                 'workName'   => $work->getTitle()],
+                Response::HTTP_MOVED_PERMANENTLY
+            );
+        }
+        dd(sprintf('%s: %s', __FILE__, __LINE__), $artistId, $artistName, $workId, $workName);
     }
 }

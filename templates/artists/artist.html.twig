@@ -51,6 +51,9 @@
                                     {% include '/_/carousel.html.twig' with {'id': 'photos'~loop.index, 'images': work.photos, 'filter': 'artist_index_work_carousel' } %}
                                 </div>
                             </div>
+                            <div>
+                                <a href="{{ path('app_artist_work', {artistId: artist.id, artistName: artist.fullName, workId: work.id, workName: work.title} ) }}">More
+                                    info</a></div>
                         </div>
                     {% endfor %}
                 </div>

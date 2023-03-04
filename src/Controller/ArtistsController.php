@@ -73,6 +73,14 @@ class ArtistsController extends AbstractController
                 Response::HTTP_MOVED_PERMANENTLY
             );
         }
-        dd(sprintf('%s: %s', __FILE__, __LINE__), $artistId, $artistName, $workId, $workName);
+
+        return $this->render(
+            'artists/work.html.twig',
+            ['title'     => implode(' | ', [$artist->getFullName(), $work->getTitle(), 'SweetsSally\'s Gallery']),
+             'pageTitle' => $artist->getFullName() . ' | ' . $work->getTitle(),
+             'artist'    => $artist,
+             'work'      => $work,
+            ]
+        );
     }
 }

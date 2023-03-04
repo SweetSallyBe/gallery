@@ -33,7 +33,7 @@
         <div class="w-full md:px-12">
             {% if artist.works %}
                 <h2>Werken</h2>
-                {% include 'artists/_/works-slider.html.twig' with {works: artist.works} %}
+                {% include '_/slider.html.twig' with {works: artist.works} %}
             {% endif %}
         </div>
     </div>

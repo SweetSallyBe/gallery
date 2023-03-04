@@ -16,6 +16,8 @@ import './styles/app.scss';
 import {createApp} from "vue";
 import Navbar from "@/index/components/navbar";
 import Footer from "@/index/components/footer";
+import {slider} from "@/js/slider";
 
 createApp(Navbar).mount('#navbar');
 createApp(Footer).mount('#footer');
+slider();

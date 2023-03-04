@@ -1,0 +1,44 @@
+<div class="flex">
+    <div class="w-2/12 flex items-center">
+        <div class="w-full text-right pr-3">
+            <button id="buttonPrev" class="p-4 rounded-full bg-white border border-gray-300 shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18.75 19.5l-7.5-7.5 7.5-7.5m-6 15L5.25 12l7.5-7.5" />
+                </svg>
+            </button>
+        </div>
+    </div>
+    <div class="w-full border overflow-hidden" id="sliderContainer">
+        <ul id="slider" class="flex w-full transition-margin duration-500">
+            {% for work in works %}
+                {% include 'artists/_/_works-slider-image.html.twig' with {index: loop.index} %}
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="w-2/12 flex items-center">
+        <div class="w-full text-left pl-3">
+            <button id="buttonNext" class="p-4 rounded-full bg-white border border-gray-300 shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                     stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M11.25 4.5l7.5 7.5-7.5 7.5m-6-15l7.5 7.5-7.5 7.5"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>
+{# <div class="artist-work grid grid-cols-3"> #}
+{#    {% for work in works %} #}
+{#        <div class="p-2"> #}
+{#            <div><h3>{{ work.title | slice(0,30) }}</h3></div> #}
+{#            <div class="flex flex-col md:flex-row"> #}
+{#                <div class="w-full p-2"> #}
+{#                    {% include '/_/carousel.html.twig' with {'id': 'photos'~loop.index, 'images': work.photos, 'filter': 'artist_index_work_carousel' } %} #}
+{#                </div> #}
+{#            </div> #}
+{#            <div> #}
+{#                <a href="{{ path('app_artist_work', {artistId: artist.id, artistName: artist.fullName, workId: work.id, workName: work.title} ) }}">More #}
+{#                    info</a></div> #}
+{#        </div> #}
+{#    {% endfor %} #}
+{# </div> #}

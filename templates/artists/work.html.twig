@@ -1,16 +1,7 @@
 {% extends 'content.html.twig' %}
 {% block content %}
     <div class="flex flex-wrap justify-center">
-        <div class="w-full lg:w-3/12 px-4 lg:order-2 flex justify-center">
-            <div class="relative">
-                <img src="https://picsum.photos/500"
-                     class="shadow-xl rounded-full h-auto align-middle border-none absolute -m-16 -ml-20 lg:-ml-16"
-                     style="max-width: 150px">
-            </div>
-        </div>
-        <div class="w-full lg:w-4/12 px-4 lg:order-3 lg:text-right lg:self-center">2</div>
-        <div class="w-full lg:w-4/12 px-4 lg:order-1">3</div>
-
+        {% include 'artists/_/artist-header.html.twig' with {artist: artist} %}
     </div>
     <div class="text-center mt-12">
         <h1 class="mx-auto p-8">{{ pageTitle }}</h1>

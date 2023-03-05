@@ -1,6 +1,9 @@
 export function slider() {
     let sliderContainer = document.getElementById('sliderContainer');
     let slider = document.getElementById('slider');
+    if (typeof (sliderContainer) == 'undefined' || sliderContainer == null) {
+        return;
+    }
     let cards = slider.getElementsByTagName('li');
     let elementsToShow = 3;
 

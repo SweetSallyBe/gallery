@@ -8,3 +8,7 @@ export function getArtists(numberOfResults) {
     return getAjaxResults('/api/artists?itemsPerPage=' + numberOfResults);
 }
 
+export function getArtistById(artistApiId) {
+    return getAjaxResults(artistApiId);
+}
+

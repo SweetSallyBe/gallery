@@ -45,7 +45,8 @@ export default {
 
 <style lang="scss" module>
 .component {
-  @apply p-1 md:p-2;
+  @apply p-1 md:p-2 h-64;
+
   .image {
     @apply block h-full w-full rounded-t-lg object-cover object-center hover:opacity-75;
   }

@@ -2,6 +2,8 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
+use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
@@ -12,6 +14,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use SweetSallyBe\Helpers\Entity\AbstractEntity;
 use Symfony\Component\Validator\Constraints as Assert;
+use function Symfony\Component\String\u;
 
 #[ORM\Entity(repositoryClass: WorkRepository::class)]
 #[ApiResource(
@@ -22,6 +25,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     ],
     paginationClientItemsPerPage: true,
 )]
+#[ApiFilter(OrderFilter::class, properties: ['createdAt', 'title'])]
 class Work extends AbstractEntity
 {
     #[ORM\Column(length: 255)]
@@ -61,6 +65,11 @@ class Work extends AbstractEntity
         $this->title = $title;
 
         return $this;
+    }
+
+    public function getTitleShort(): ?string
+    {
+        return u($this->getTitle())->truncate(40, '...', false);
     }
 
     public function getDescription(): ?string

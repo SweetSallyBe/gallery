@@ -1,13 +1,16 @@
 <template>
   <section :class="$style.component">
     <div :class="$style['container-outer']">
-        <h2>Recentste werken</h2>
+      <h2>{{ getTitle }}</h2>
       <div :class="$style['container-inner']">
         <index-work-grid-card
             v-for="(work, index) in works"
             :work="work"
             :parentId="index"
         />
+      </div>
+      <div class="text-right mt-4">
+        <a type="button" class="button-default">Alle werken</a>
       </div>
     </div>
   </section>
@@ -24,6 +27,16 @@ export default {
   name: 'IndexWorks',
   // components: {IndexWorkGridCard, IndexWorkCard, IndexWorksBlock},
   components: {IndexWorkGridCard, IndexWorksBlock},
+  computed: {
+    getTitle() {
+      switch (this.type) {
+        case 'latest':
+          return 'Recentste werken';
+        case 'hottest':
+          return 'Meest populaire artisten';
+      }
+    },
+  },
   data() {
     return {
       works: [],
@@ -32,7 +45,7 @@ export default {
   async mounted() {
     let response;
     try {
-      response = await getWorks(12, 'createdAt', 'asc');
+      response = await getWorks(3, 'createdAt', 'asc');
     } catch (e) {
       console.log(e);
     }
@@ -51,6 +64,12 @@ export default {
     //   newList.push(result[key]);
     // }
     // this.works = allWorks;
+  },
+  props: {
+    type: {
+      type: String,
+      required: true,
+    }
   }
 }
 </script>

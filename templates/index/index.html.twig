@@ -1,8 +1,10 @@
 {% extends 'index.html.twig' %}
 {% block content %}
     {% include 'index/_/header-block.html.twig' %}
-    <div id="index-overview" class=""></div>
+    <div id="index-overview-latest" class=""></div>
+    <div id="index-overview-hottest" class=""></div>
     <div><a href="{{ url('app_artists') }}">{% trans %}Alle creative makers{% endtrans %}</a></div>
+
 {% endblock %}
 
 {% block stylesheets %}

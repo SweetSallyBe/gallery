@@ -1,5 +1,8 @@
 <template>
-  <index-works/>
+  <index-works
+      class="index-works"
+      :type="type"
+  />
 </template>
 
 <script>
@@ -12,6 +15,12 @@ export default {
   },
   data() {
     return {}
+  },
+  props: {
+    type: {
+      type: String,
+      required: true,
+    }
   }
 }
 </script>

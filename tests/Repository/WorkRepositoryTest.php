@@ -3,7 +3,6 @@
 namespace App\Tests\Repository;
 
 use App\DataFixtures\ArtistFixture;
-use App\DataFixtures\WorkFixture;
 use App\Entity\Artist;
 use App\Entity\Photo;
 use App\Entity\Work;
@@ -24,18 +23,23 @@ class WorkRepositoryTest extends AbstractCustomTest
     public static function tearDownAfterClass(): void
     {
         self::truncateEntities([Artist::class, Work::class, Photo::class]);
-        //$dir = realpath(__DIR__ . '/../../public/uploads/works-test');
-        //$files = glob($dir);
-        //foreach ($files as $file) {
-        //    if (is_file($file)) {
-        //        unlink($file);
-        //    }
-        //}
     }
 
     public function testFind()
     {
         $work = self::$repository->find(1);
         $this->assertInstanceOf(Work::class, $work);
+    }
+
+    public function testGetMostRecentWorks()
+    {
+        $works = self::$repository->getMostRecentWorks(4);
+        $this->assertEquals(4, count($works));
+        $latest = 999999999999;
+        foreach ($works as $work) {
+            $this->assertInstanceOf(Work::class, $work);
+            $this->assertLessThanOrEqual($latest, $work->getCreatedAt()->getTimestamp());
+            $latest = $work->getCreatedAt()->getTimestamp();
+        }
     }
 }

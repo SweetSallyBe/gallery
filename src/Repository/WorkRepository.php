@@ -21,8 +21,15 @@ class WorkRepository extends AbstractRepository
         parent::__construct($registry, Work::class);
     }
 
-    public function getMostRecentWorks(int $number = 10)
+    /**
+     * @return Work[]
+     */
+    public function getMostRecentWorks(int $number = 10): array
     {
-        dd(sprintf('%s: %s', __FILE__, __LINE__), $number);
+        return $this->createQueryBuilder('w')
+            ->setMaxResults($number)
+            ->orderBy('w.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
     }
 }

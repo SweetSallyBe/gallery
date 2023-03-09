@@ -19,7 +19,7 @@ class ArtistFixture extends Fixture
 
     public function load(ObjectManager $manager): void
     {
-        for ($i = 0; $i <= 10; $i++) {
+        for ($i = 0; $i <= 5; $i++) {
             $artist = self::factory($i % 2);
             $this->repository->save($artist);
         }
@@ -42,11 +42,11 @@ class ArtistFixture extends Fixture
         $artist->setContactPhoneHome($faker->phoneNumber());
         $artist->setContactPhoneMobile($faker->phoneNumber());
         $artist->setMail($faker->email());
-        $numberOfWorks = rand(1, 15);
+        $numberOfWorks = rand(1, 4);
         for ($i = 0; $i <= $numberOfWorks; $i++) {
             $artist->addWork(WorkFixture::factory());
         }
-        $numberOfPhotos = rand(1, 5);
+        $numberOfPhotos = rand(1, 2);
         for ($i = 0; $i <= $numberOfPhotos; $i++) {
             $artist->addPhoto(PhotoFixture::factory());
         }

@@ -1,0 +1,28 @@
+{% extends 'content.html.twig' %}
+{% block content %}
+    <div class="flex flex-wrap justify-center">
+        {#        {% include 'artists/_/artist-header.html.twig' with {artist: artist} %} #}
+    </div>
+    <div class="text-center mt-12">
+        <h1 class="mx-auto p-8">{{ pageTitle }}</h1>
+    </div>
+    <div class="flex flex-wrap md:flex-row">
+        <div class="w-full md:px-12">
+            {#            <div class="w-full"><h2>Over {{ work.title }} - {{ artist.fullName }}</h2></div> #}
+            <div class="flex flex-row">
+                <div id="works-overview"></div>
+                ALLE WERKEN KOMEN HIER
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('works') }}
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {{ encore_entry_link_tags('works') }}
+{% endblock %}

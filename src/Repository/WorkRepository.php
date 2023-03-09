@@ -20,4 +20,9 @@ class WorkRepository extends AbstractRepository
     {
         parent::__construct($registry, Work::class);
     }
+
+    public function getMostRecentWorks(int $number = 10)
+    {
+        dd(sprintf('%s: %s', __FILE__, __LINE__), $number);
+    }
 }

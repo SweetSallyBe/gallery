@@ -10,7 +10,7 @@
         />
       </div>
       <div class="text-right mt-4">
-        <a type="button" class="button-default">Alle werken</a>
+        <a type="button" class="button-default" href="/works">Alle werken</a>
       </div>
     </div>
   </section>

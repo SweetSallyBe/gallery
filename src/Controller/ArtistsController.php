@@ -42,6 +42,15 @@ class ArtistsController extends AbstractController
         );
     }
 
+    #[Route('/works', name: 'app_works')]
+    public function allWorks()
+    {
+        return $this->render(
+            'artists/works.html.twig',
+            ['title' => 'Alle werken | SweetsSally\'s Gallery', 'pageTitle' => 'Alle werken']
+        );
+    }
+
     #[Route('/artist/{artistId}/{artistName}/{workId}/{workName}', name: 'app_artist_work')]
     public function work(ArtistRepository $artistRepository, WorkRepository $workRepository, int $artistId, string $artistName,
         int $workId, string $workName

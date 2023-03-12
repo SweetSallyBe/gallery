@@ -1,19 +1,17 @@
 {% extends 'index.html.twig' %}
 {% block content %}
     {% include 'index/_/header-block.html.twig' %}
-    <div id="index-overview-latest" class=""></div>
-    <div id="index-overview-hottest" class=""></div>
+    {% include 'index/_/work-grid.html.twig' with {'title': 'Latest works', 'works': latest} %}
+    {% include 'index/_/work-grid.html.twig' with {'title': 'Hottest artists', 'works': latest} %}
     <div><a href="{{ url('app_artists') }}">{% trans %}Alle creative makers{% endtrans %}</a></div>
 
 {% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
-    {{ encore_entry_link_tags('index') }}
 {% endblock %}
 
 {% block javascripts %}
     {{ parent() }}
-    {{ encore_entry_script_tags('index') }}
 {% endblock %}
 

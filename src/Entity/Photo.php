@@ -14,6 +14,8 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
 #[Vich\Uploadable]
 class Photo extends AbstractEntity
 {
+    public const PATH_PHOTO_WORKS = '/uploads/works';
+
     public function __construct(?string $title = null)
     {
         parent::__construct();
@@ -143,6 +145,6 @@ class Photo extends AbstractEntity
 
     public function getSrc(): string
     {
-        return '/uploads/works/' . $this->getImage();
+        return self::PATH_PHOTO_WORKS . '/' . $this->getImage();
     }
 }

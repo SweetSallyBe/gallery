@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Repository\ArtistRepository;
+use App\Repository\WorkRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -19,13 +20,15 @@ class IndexController extends AbstractController
     //    ]);
     //}
 
-    #[Route('/', name: 'index')]
-    public function index(ArtistRepository $artistRepository): Response
+    #[Route('/', name: 'app_index')]
+    public function index(ArtistRepository $artistRepository, WorkRepository $workRepository): Response
     {
         return $this->render('index/index.html.twig', [
             'title'     => 'Onze kunstenaars | Sally\'s Creative Makers',
             'pageTitle' => 'Sally\'s Creative Makers',
             'artists'   => $artistRepository->getAll(),
+            'latest'    => $workRepository->getMostRecentWorks(3),
+            'hottest'    => $artistRepository->getMostPopular()
         ]);
     }
 

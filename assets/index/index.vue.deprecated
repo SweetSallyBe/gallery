@@ -6,12 +6,12 @@
 </template>
 
 <script>
-import IndexWorks from "@/index/components/works";
+// import IndexWorks from "@/index/components/works";
 
 export default {
   name: 'Index',
   components: {
-    IndexWorks,
+    // IndexWorks,
   },
   data() {
     return {}

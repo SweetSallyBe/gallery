@@ -1,24 +1,23 @@
-{% set firstPhoto = work.photos|first %}
 <div class="flex justify-center p-2">
     <div class="block max-w-sm rounded-lg bg-white text-center shadow-lg dark:bg-neutral-700">
         <div class="p-6 h-96 relative">
             <h5 class="mb-2 font-medium leading-tight text-neutral-800 dark:text-neutral-50">
-                {{ work.titleShort }}
+                {{ title }}
             </h5>
             <div class="mb-4 text-base text-neutral-600 dark:text-neutral-200 h-48 align-items-center">
                 <img
                         alt="getPhotoAlt"
                         class="block h-64 w-full rounded-lg object-cover object-center hover:opacity-75 h-full mx-auto"
-                        src="{{ asset(firstPhoto.src) | imagine_filter('index_work') }}"/>
+                        src="{{ asset(photo.src) | imagine_filter('index_work') }}"/>
             </div>
-            <div class="absolute bottom-2 left-1/4">
-                <a href="{{ path('app_artist_single', {'artistId': work.artist.id, 'fullName': work.artist.fullName}) }}"
-                   type="button"
-                   class="button-default"
-                   data-te-ripple-init
-                   data-te-ripple-color="light">
-                    Bekijk de artiest
-                </a>
+            <div class="absolute bottom-2 left-1/4 flex items-center justify-center">
+                <div class=""><a href="{{ link }}"
+                      type="button"
+                      class="button-default"
+                      data-te-ripple-init
+                      data-te-ripple-color="light">
+                        {{ 'Bekijk de artiest' | trans }}
+                    </a></div>
             </div>
         </div>
         <div class="border-t-2 border-neutral-100 py-3 px-6 dark:border-neutral-600 dark:text-neutral-50">

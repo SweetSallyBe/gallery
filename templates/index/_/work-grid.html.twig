@@ -3,7 +3,7 @@
         <h2>{{ title }}</h2>
         <div class="-m-1 flex flex-wrap md:-m-2 grid grid-cols-1 md:grid-cols-3">
             {% for work in works %}
-                {% include 'index/_/work-card.html.twig' with {'work': work} %}
+                {% include 'index/_/card.html.twig' with {'title': work.titleShort, 'photo': work.photos|first, 'link': path('app_artist_single', {'artistId': work.artist.id, 'fullName': work.artist.fullName}) } %}
             {% endfor %}
         </div>
         <div class="text-right mt-4">

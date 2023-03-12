@@ -45,11 +45,15 @@ class ArtistsController extends AbstractController
     }
 
     #[Route('/works', name: 'app_works')]
-    public function allWorks()
+    public function allWorks(WorkRepository $workRepository)
     {
         return $this->render(
             'artists/works.html.twig',
-            ['title' => 'Alle werken | SweetsSally\'s Gallery', 'pageTitle' => 'Alle werken']
+            [
+                'title'     => 'Alle werken | SweetsSally\'s Gallery',
+                'pageTitle' => 'Alle werken',
+                'works'     => $workRepository->getMostRecentWorks(1000)
+            ]
         );
     }
 

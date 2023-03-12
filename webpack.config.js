@@ -22,9 +22,7 @@ Encore
      * and one CSS file (e.g. app.css) if your JavaScript imports CSS.
      */
     .addEntry('app', './assets/app.js')
-    // .addEntry('index', './assets/index.js')
     .addEntry('artists', './assets/artists.js')
-    .addEntry('works', './assets/works.js')
     .addStyleEntry('tailwind', './assets/tailwind.scss')
 
     // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)

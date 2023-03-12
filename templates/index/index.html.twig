@@ -1,7 +1,7 @@
 {% extends 'index.html.twig' %}
 {% block content %}
     {% include 'index/_/header-block.html.twig' %}
-    {% include 'index/_/work-grid.html.twig' with {'title': 'Latest works', 'works': latest} %}
+    {% include '_/work-grid.html.twig' with {'title': 'Latest works', 'works': latest} %}
     {% include 'index/_/artist-grid.html.twig' with {'title': 'Hottest artists', 'artists': hottest} %}
     <div><a href="{{ url('app_artists') }}">{% trans %}Alle creative makers{% endtrans %}</a></div>
 

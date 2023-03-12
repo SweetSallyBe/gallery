@@ -20,7 +20,7 @@ security:
 #      custom_authenticator: App\Security\AppAuthenticator
       custom_authenticator:
         - App\Security\AppAuthenticator
-        - App\Security\AppApiAuthenticator
+#        - App\Security\AppApiAuthenticator
       logout:
         path: app_logout
         # where to redirect after logout
@@ -37,7 +37,7 @@ security:
   access_control:
     - { path: ^/login, roles: PUBLIC_ACCESS }
     - { path: ^/admin, roles: ROLE_ADMIN }
-    - { path: ^/api, roles: ROLE_FRONT }
+#    - { path: ^/api, roles: ROLE_FRONT }
 #     - { path: ^/profile, roles: ROLE_USER }
 
 when@test:

@@ -5,6 +5,7 @@
       <div :class="$style['container-inner']">
         <index-work-grid-card
             v-for="(work, index) in works"
+            :id="work['@id']"
             :work="work"
             :parentId="index"
         />
@@ -42,7 +43,7 @@ export default {
       works: [],
     }
   },
-  async mounted() {
+  async created() {
     let response;
     try {
       response = await getWorks(3, 'createdAt', 'asc');

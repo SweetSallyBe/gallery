@@ -19,7 +19,7 @@
              class="button-default"
              data-te-ripple-init
              data-te-ripple-color="light">
-            Lees meer
+            Bekijk de artiest
           </a>
         </div>
       </div>
@@ -35,6 +35,7 @@
 import {PATH_PHOTOS, randomize} from "@/js/lib";
 import {URL_ARTISTS} from "@/js/lib";
 import {getArtistById, getArtists} from "@/js/services/artists-services";
+import {getArtistUrl} from "@/js/services/api-services";
 
 export default {
   name: 'IndexWorkGridCard',
@@ -44,8 +45,14 @@ export default {
     }
   },
   computed: {
-    getArtistHref() {
-      return URL_ARTISTS + this.artist.id + '/' + encodeURI(this.artist.fullName);
+    async getArtistHref() {
+      let response;
+      try {
+        response = await getArtistUrl(this.work.artist);
+      } catch (e) {
+        console.log(e);
+      }
+      return response.data.url;
     },
     getPhotoSource() {
       const firstPhoto = this.work.photos[0];
@@ -58,14 +65,14 @@ export default {
       return this.work.title + this.artist.fullName;
     }
   },
-  async mounted() {
+  async created() {
     let response;
     try {
       response = await getArtistById(this.work.artist);
     } catch (e) {
       console.log(e);
     }
-    this.artist = response.data;
+    // this.artist = response.data;
   },
   props: {
     work: {

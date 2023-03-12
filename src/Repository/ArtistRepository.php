@@ -46,4 +46,16 @@ class ArtistRepository extends AbstractRepository
             ->select()
             ->orderBy(sprintf('%s.createdAt', $alias), 'DESC');
     }
+
+    /**
+     * @return Artist[]
+     */
+    public function getMostPopular(int $number = 3): array
+    {
+        return $this->createQueryBuilder('a')
+            ->setMaxResults($number)
+            ->orderBy('a.updatedAt')
+            ->getQuery()
+            ->getResult();
+    }
 }

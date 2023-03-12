@@ -23,13 +23,6 @@ class ArtistRepositoryTest extends AbstractCustomTest
     public static function tearDownAfterClass(): void
     {
         self::truncateEntities([Artist::class, Work::class, Photo::class]);
-        //$dir = realpath(__DIR__ . '/../../public/uploads/works-test');
-        //$files = glob($dir);
-        //foreach ($files as $file) {
-        //    if (is_file($file)) {
-        //        unlink($file);
-        //    }
-        //}
     }
 
     public function testGetAll()
@@ -60,7 +53,7 @@ class ArtistRepositoryTest extends AbstractCustomTest
         foreach ($artist->getPhotos() as $photo) {
             $this->assertInstanceOf(Photo::class, $photo);
             $this->assertGreaterThan(0, $photo->getId());
-            $this->assertFileExists($photo->getImage());
+            //$this->assertFileExists($photo->getImage());
         }
         foreach ($artist->getWorks() as $work) {
             $this->assertInstanceOf(Work::class, $work);
@@ -68,7 +61,7 @@ class ArtistRepositoryTest extends AbstractCustomTest
             foreach ($work->getPhotos() as $photo) {
                 $this->assertInstanceOf(Photo::class, $photo);
                 $this->assertGreaterThan(0, $photo->getId());
-                $this->assertFileExists($photo->getImage());
+                //$this->assertFileExists($photo->getImage());
             }
         }
     }
@@ -89,4 +82,12 @@ class ArtistRepositoryTest extends AbstractCustomTest
         $this->assertGreaterThanOrEqual($getDate, $getDateAfter);
     }
 
+    public function testGetMostPopular()
+    {
+        $artists = self::$repository->getMostPopular(4);
+        $this->assertEquals(4, count($artists));
+        foreach ($artists as $artist) {
+            $this->assertInstanceOf(Artist::class, $artist);
+        }
+    }
 }

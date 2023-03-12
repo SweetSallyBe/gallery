@@ -10,6 +10,8 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class ArtistsController extends AbstractController
 {
+    public const ROUTE_APP_ARTIST_SINGLE = 'app_artist_single';
+
     #[Route('/artists', name: 'app_artists')]
     public function index(ArtistRepository $artistRepository): Response
     {
@@ -20,7 +22,7 @@ class ArtistsController extends AbstractController
         ]);
     }
 
-    #[Route('/artist/{artistId}/{fullName}', name: 'app_artist_single')]
+    #[Route('/artist/{artistId}/{fullName}', name: self::ROUTE_APP_ARTIST_SINGLE)]
     public function artist(ArtistRepository $artistRepository, int $artistId, string $fullName): Response
     {
         $artist = $artistRepository->find($artistId);

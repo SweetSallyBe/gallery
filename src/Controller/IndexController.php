@@ -10,16 +10,6 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class IndexController extends AbstractController
 {
-    //#[Route('/index', name: 'app_index')]
-    //public function index(ArtistRepository $artistRepository): Response
-    //{
-    //    return $this->render('index/index.html.twig', [
-    //        'artists' => $artistRepository->getAll(),
-    //        'title'   => 'SweetSally\'s Gallery',
-    //        'images'  => $this->getImages(),
-    //    ]);
-    //}
-
     #[Route('/', name: 'app_index')]
     public function index(ArtistRepository $artistRepository, WorkRepository $workRepository): Response
     {

@@ -1,7 +1,7 @@
-<div class="flex justify-center p-2">
-    <div class="block max-w-sm rounded-lg bg-white text-center shadow-lg dark:bg-neutral-700">
+<div class="p-2">
+    <div class="block max-w-sm rounded-lg bg-white text-center shadow-lg dark:bg-neutral-700 h-full">
         <div class="p-6 h-96 relative">
-            <h5 class="mb-2 font-medium leading-tight text-neutral-800 dark:text-neutral-50">
+            <h5 class="h-14 mb-2 font-medium leading-tight text-neutral-800 dark:text-neutral-50">
                 {{ title }}
             </h5>
             <div class="mb-4 text-base text-neutral-600 dark:text-neutral-200 h-48 align-items-center">
@@ -10,7 +10,7 @@
                         class="block h-64 w-full rounded-lg object-cover object-center hover:opacity-75 h-full mx-auto"
                         src="{{ asset(photo.src) | imagine_filter('index_work') }}"/>
             </div>
-            <div class="absolute bottom-2 left-1/4 flex items-center justify-center">
+            <div class="absolute bottom-2 inset-x-0">
                 <div class=""><a href="{{ link }}"
                       type="button"
                       class="button-default"
@@ -21,7 +21,7 @@
             </div>
         </div>
         <div class="border-t-2 border-neutral-100 py-3 px-6 dark:border-neutral-600 dark:text-neutral-50">
-            {{ work.artist.fullName }}
+            {{ artistName }}
         </div>
     </div>
 </div>

@@ -1,0 +1,11 @@
+{% extends 'index/_/grid.html.twig' %}
+{% block gridCards %}
+    {% for artist in artists %}
+        {% include 'index/_/card.html.twig' with {
+            'title': artist.fullName,
+            'photo': artist.photos|first,
+            'link': path('app_artist_single', {'artistId': artist.id, 'fullName': artist.fullName}),
+            'artistName': artist.fullName
+        } %}
+    {% endfor %}
+{% endblock %}

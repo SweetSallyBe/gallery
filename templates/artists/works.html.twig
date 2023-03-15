@@ -3,9 +3,6 @@
     <div class="flex flex-wrap justify-center">
         {#        {% include 'artists/_/artist-header.html.twig' with {artist: artist} %} #}
     </div>
-    <div class="text-center mt-12">
-        <h1 class="mx-auto p-8">{{ pageTitle }}</h1>
-    </div>
     {% include '_/work-grid.html.twig' with {'title': 'Alle werken', 'works': works} %}
 {% endblock %}
 

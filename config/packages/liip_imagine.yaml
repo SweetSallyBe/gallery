@@ -26,6 +26,10 @@ liip_imagine:
       quality: 75
       filters:
         thumbnail: { size: [ 600,400 ], mode: outbound }
+    artist_overview_carousel:
+      quality: 75
+      filters:
+        thumbnail: { size: [ 600,400 ], mode: outbound }
     index_work:
       quality: 75
       filters:

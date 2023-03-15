@@ -1,0 +1,4 @@
+{% set photo = artist.photos|first %}
+<div style="background-image: url({{ asset(photo.src) |imagine_filter('artist_overview_carousel') }})"
+     class="hover:opacity-75 col-span-1 {{ (position == 'left') ? 'rounded-l-2xl' : 'rounded-r-2xl' }}">
+</div>

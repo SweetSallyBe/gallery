@@ -1,0 +1,9 @@
+<div class="grid grid-cols-4 py-4 rounded-2xl">
+    {% if (index %2) %}
+        {% include 'artists/_/_card-photo.html.twig' with{'artist': artist, 'position': 'left'} %}
+        {% include 'artists/_/_card-detail.html.twig' with {'artist': artist, 'position': 'right'} %}
+    {% else %}
+        {% include 'artists/_/_card-detail.html.twig' with {'artist': artist, 'position': 'left'} %}
+        {% include 'artists/_/_card-photo.html.twig' with{'artist': artist, 'position': 'right'} %}
+    {% endif %}
+</div>

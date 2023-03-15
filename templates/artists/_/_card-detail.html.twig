@@ -1,0 +1,10 @@
+<div class="col-span-3 bg-gray-100/75 p-4 {{ (position == 'left') ? 'rounded-l-2xl' : 'rounded-r-2xl' }}">
+    <h3 class="font-bold text-xl">{{ artist.fullName }}</h3>
+    <div>
+        {{ artist.about }}
+    </div>
+    <div><p class="underline"><a class="button-default"
+                                 href="{{ path('app_artist_single', {'artistId': artist.id, 'fullName': artist.fullName}) }}">
+                {{ 'Meer info' | trans }}</a></p></div>
+    <div class="h-32">works</div>
+</div>

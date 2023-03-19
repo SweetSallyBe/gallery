@@ -22,14 +22,11 @@
 
 </head>
 <body>
-<div>
-    <div id="navbar" class="mb-16"></div>
+<div id="navbar" class="mb-16"></div>
 
-    <section id="body" class="relative py-16">
-        {% block body %}{% endblock %}
-    </section>
+{% block body %}{% endblock %}
 
-    <footer id="footer" class="relative bg-gray-300 pt-8 pb-6 h-full"></footer>
+<footer id="footer" class="relative bg-gray-300 pt-8 pb-6 h-full"></footer>
 </div>
 
 {% block javascripts %}

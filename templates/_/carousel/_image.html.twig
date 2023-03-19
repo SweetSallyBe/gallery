@@ -1,0 +1,4 @@
+<div class="{{ (first) ? '' : 'hidden' }} relative float-left -mr-[100%] w-full !transform-none opacity-0 transition-opacity duration-[600ms] ease-in-out motion-reduce:transition-none"
+     data-te-carousel-fade data-te-carousel-item {{ (first) ? 'data-te-carousel-active' : '' }}>
+    <img src="{{ asset(image.src) | imagine_filter(filter) }}" class="object-cover w-full block" alt="{{ image.title }}"/>
+</div>

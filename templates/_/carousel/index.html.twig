@@ -1,0 +1,17 @@
+<section class="overflow-hidden">
+    <div id="{{ id }}" class="relative overflow-hidden h-96" data-te-carousel-init data-te-carousel-slide>
+        <div class="absolute inset-x-0 bottom-0 z-[2] mx-[15%] mb-4 flex list-none justify-center p-0"
+             data-te-carousel-indicators>
+            {% for image in images %}
+                {% include '_/carousel/_button_bottom.html.twig' with {'id': id, 'index': loop.index0, 'label': image.title} %}
+            {% endfor %}
+        </div>
+        <div class="relative w-full overflow-hidden after:clear-both after:block after:content-['']">
+            {% for image in images %}
+                {% include '_/carousel/_image.html.twig' with {'first': (loop.index0 == 0) ? true : false, 'image': image, 'filter': filter} %}
+            {% endfor %}
+        </div>
+        {% include '_/carousel/_button_side.html.twig' with {'id': id, 'position': 'left', 'moveto': 'prev'} %}
+        {% include '_/carousel/_button_side.html.twig' with {'id': id, 'position': 'right', 'moveto': 'next'} %}
+    </div>
+</section>

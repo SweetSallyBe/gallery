@@ -13,7 +13,7 @@
                 <div class="w-full md:w-6/12 md:px-8">
                     {% if (artist.photos) %}
                         <div class="my-4">
-                            {% include '/_/carousel.html.twig' with {'id': 'artist', 'images': artist.photos, 'filter': 'artist_index_carousel' } %}
+                            {% include '_/carousel/index.html.twig' with{'id': 'home-carousel', 'images': artist.photos, 'filter': 'artist_index_carousel'} %}
                         </div>
                     {% endif %}
                 </div>
@@ -33,7 +33,7 @@
         <div class="w-full md:px-12">
             {% if artist.works %}
                 <h2>Werken</h2>
-                {% include '_/slider.html.twig' with {works: artist.works} %}
+{#                {% include '_/slider.html.twig' with {works: artist.works} %}#}
             {% endif %}
         </div>
     </div>
